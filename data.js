@@ -182,7 +182,7 @@ window.SESSIONS = [
       { img: "1F3AE", q: "They ___ got a games console.", o: ["have", "has"], a: 0 },
       { img: "1F4F7", q: "Lucy's dad ___ got a camera.", o: ["have", "has"], a: 1 }
     ]},
-    { k: "w8", topic: "have got", type: "write", title: "Now write have or has.", help: "[[Ahora escribe have o has.]] he / she / it → has", items: [
+    { k: "w8", topic: "have got", type: "write", title: "Now write have or has.", help: "[[Ahora escribe have o has.]] he / she / it → has", words: ["have", "has"], items: [
       { q: "My mum ___ got a red car.", a: ["has"] },
       { q: "I ___ got two sisters.", a: ["have"] },
       { q: "Leo ___ got a ping-pong bat.", a: ["has"] },
@@ -196,7 +196,7 @@ window.SESSIONS = [
       { q: "My sister ___ got a skateboard.", o: ["haven't", "hasn't"], a: 1 },
       { q: "You ___ got a pen. Here you are!", o: ["haven't", "hasn't"], a: 0 }
     ]},
-    { k: "w9", topic: "have got", type: "write", title: "Now write haven't or hasn't.", help: "[[Ahora escribe haven't o hasn't.]]", items: [
+    { k: "w9", topic: "have got", type: "write", title: "Now write haven't or hasn't.", help: "[[Ahora escribe haven't o hasn't.]]", words: ["haven't", "hasn't"], items: [
       { q: "My dad ___ got a bike.", a: ["hasn't","has not"] },
       { q: "We ___ got a dog.", a: ["haven't","have not"] },
       { q: "Lucy ___ got a phone.", a: ["hasn't","has not"] },
@@ -232,7 +232,7 @@ window.SESSIONS = [
       { q: "What would you like to eat? — ___ a cheese sandwich, please.", o: ["I like", "I'd like"], a: 1 },
       { q: "Which day of the week is the best? — ___ Fridays!", o: ["I like", "I'd like"], a: 0 }
     ]},
-    { k: "w13", topic: "I like / I'd like", type: "write", title: "Now write I like or I'd like.", help: "[[Ahora escribe I like o I'd like.]]", items: [
+    { k: "w13", topic: "I like / I'd like", type: "write", title: "Now write I like or I'd like.", help: "[[Ahora escribe I like o I'd like.]]", words: ["I like", "I'd like"], items: [
       { q: "Do you like cats? — Yes, ___ cats.", a: ["I like"] },
       { q: "What would you like to drink? — ___ some water, please.", a: ["I'd like"] },
       { q: "What's your favourite sport? — ___ basketball.", a: ["I like"] },
@@ -248,7 +248,7 @@ window.SESSIONS = [
       { img: "1F381", q: "What would you like for Christmas? I'd like ___", free: true },
       { img: "1F384", q: "Have you got a Christmas tree at home? ___", free: true }
     ]},
-    { k: 16, topic: "Write it! · have got", type: "write", title: "Write have got or has got.", help: "[[Escribe have got o has got.]] he / she / it → has got", items: [
+    { k: 16, topic: "Write it! · have got", type: "write", title: "Write have got or has got.", help: "[[Escribe have got o has got.]] he / she / it → has got", words: ["have got", "has got"], items: [
       { q: "I ___ a bike.", a: ["have got"] },
       { q: "My sister ___ a phone.", a: ["has got","'s got"] },
       { q: "We ___ a big garden.", a: ["have got"] },

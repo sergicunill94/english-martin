@@ -56,6 +56,7 @@ main{padding:20px 16px 60px}
 .exh h3{margin:0;font-size:1.1em;flex:1}
 .score{background:var(--sun);color:#1d2a2a;border-radius:999px;padding:2px 12px;font-weight:600;font-size:.8em}
 .help{color:var(--mute);margin:0 0 12px;font-size:.85em}
+.wbank{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px;padding:12px 14px;border:3px dashed var(--teal);border-radius:14px;background:#f2fbfa}.wchip{padding:6px 14px;border:2px solid var(--teal);border-radius:10px;background:#fff;font-weight:700;font-size:1.05em;color:#1d2a2a}
 .again,.del,.hwb{background:none;border:2px solid var(--line);border-radius:12px;padding:4px 12px;font-size:.75em;min-height:40px}
 .item{padding:12px 0;border-top:1px dashed var(--line)}
 .item:first-of-type{border-top:0}
@@ -320,8 +321,8 @@ mark.vb{background:linear-gradient(transparent 62%,#ffb703 62%);color:inherit;pa
 
 <main><div class="wrap" id="page"><p class="empty">Loading…</p></div></main>
 
-<script src="data.js?v=1797281433"></script>
-<script src="units.js?v=1797281433"></script>
+<script src="data.js?v=1797282350"></script>
+<script src="units.js?v=1797282350"></script>
 <script src="rides.js?v=1797257669"></script>
 <script src="avatar.js?v=1797257560"></script>
 <script src="stickers.js?v=1797254919"></script>
@@ -439,7 +440,7 @@ const R={
 };
 const rndOf=(pid,ei)=>getp(`rnd/${pid}/${ei}`)||0;
 function secHTML(pid,ex,n){const N=total(ex),seed=`${pid}|${ex.ei}|${rndOf(pid,ex.ei)}`;
- return `<section class="ex" data-e="${esc(ex.ei)}" data-f="e${esc(ex.ei)}" data-r="${rndOf(pid,ex.ei)}">${ex.topic||ex.hk?`<div class="topic">${esc(ex.topic||'')}${ex.hk&&ex.from?` · from ${esc(ex.from)}`:''}</div>`:''}<div class="exh"><h3>${n}. ${esc(ex.title)}</h3>${PROFE&&N?'<span class="prog todo">Not started</span>':''}${N?`<span class="score">0 / ${N}</span>`:''}<button class="again">Again</button>${PROFE&&!ex.live&&!ex.hk?'<button class="hwb">Homework</button>':''}${ex.live&&PROFE?'<button class="del">Delete</button>':''}${FB()}</div>${ex.help?`<p class="help">${md(ex.help)}</p>`:''}<div class="body">${R[ex.type](ex,seed)}</div></section>`}
+ return `<section class="ex" data-e="${esc(ex.ei)}" data-f="e${esc(ex.ei)}" data-r="${rndOf(pid,ex.ei)}">${ex.topic||ex.hk?`<div class="topic">${esc(ex.topic||'')}${ex.hk&&ex.from?` · from ${esc(ex.from)}`:''}</div>`:''}<div class="exh"><h3>${n}. ${esc(ex.title)}</h3>${PROFE&&N?'<span class="prog todo">Not started</span>':''}${N?`<span class="score">0 / ${N}</span>`:''}<button class="again">Again</button>${PROFE&&!ex.live&&!ex.hk?'<button class="hwb">Homework</button>':''}${ex.live&&PROFE?'<button class="del">Delete</button>':''}${FB()}</div>${ex.help?`<p class="help">${md(ex.help)}</p>`:''}${ex.words?`<div class="wbank" aria-label="Words to use">${ex.words.map(w=>`<span class="wchip">${esc(w)}</span>`).join('')}</div>`:''}<div class="body">${R[ex.type](ex,seed)}</div></section>`}
 
 function renderNav(){
  const ps=allPages(),a=p=>`<a href="#${p.id}" class="${p.id===cur.id?'on':''}${p.kind==='l'?' now':''}">${esc(p.title)}</a>`;

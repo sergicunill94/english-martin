@@ -334,7 +334,7 @@ window.UNITS = [
       { q: "She ___ listening. She's on her phone.", o: ["isn't", "aren't", "not"], a: 0 },
       { q: "___ they playing football?", o: ["Is", "Are", "Am"], a: 1 }
     ]},
-    { k: "w2", topic: "Use of English · Present continuous", type: "write", title: "Now write am, is or are.", help: "[[Ahora escribe am, is o are.]]", items: [
+    { k: "w2", topic: "Use of English · Present continuous", type: "write", title: "Now write am, is or are.", help: "[[Ahora escribe am, is o are.]]", words: ["am", "is", "are"], items: [
       { q: "I ___ reading a comic.", a: ["am"] },
       { q: "My parents ___ cooking.", a: ["are"] },
       { q: "Look! It ___ snowing!", a: ["is"] },
@@ -514,7 +514,7 @@ window.UNITS = [
       { img: "1F9C2", q: "Crisps are ___.", o: ["sweet", "salty", "disgusting"], a: 1 },
       { img: "1F60B", q: "Mmm! This cake is ___!", o: ["disgusting", "horrible", "delicious"], a: 2 }
     ]},
-    { k: "w1", topic: "Use of English · How is it?", type: "write", title: "Now write the correct word.", help: "[[Ahora escribe la palabra correcta.]] Words: sweet · salty · spicy · delicious · disgusting", items: [
+    { k: "w1", topic: "Use of English · How is it?", type: "write", title: "Now write the correct word.", help: "[[Ahora escribe la palabra correcta.]]", words: ["sweet", "salty", "spicy", "delicious", "disgusting"], items: [
       { q: "Chocolate is ___.", a: ["sweet"] },
       { q: "This soup is very ___. Too much salt!", a: ["salty"] },
       { q: "Mexican food is often ___.", a: ["spicy"] },
@@ -529,7 +529,7 @@ window.UNITS = [
       { q: "Would you like ___ juice?", o: ["any", "some", "an"], a: 1 },
       { q: "I want ___ sandwich.", o: ["a", "an", "any"], a: 0 }
     ]},
-    { k: "w2", topic: "Use of English · a / an / some / any", type: "write", title: "Now write a, an, some or any.", help: "[[Ahora escribe a, an, some o any.]]", items: [
+    { k: "w2", topic: "Use of English · a / an / some / any", type: "write", title: "Now write a, an, some or any.", help: "[[Ahora escribe a, an, some o any.]]", words: ["a", "an", "some", "any"], items: [
       { q: "There's ___ apple on the table.", a: ["an"] },
       { q: "Have you got ___ sweets?", a: ["any"] },
       { q: "I want ___ milk, please.", a: ["some"] },
@@ -543,7 +543,7 @@ window.UNITS = [
       { img: "1F35A", q: "rice", o: ["countable", "uncountable"], a: 1 },
       { img: "1F95B", q: "milk", o: ["countable", "uncountable"], a: 1 }
     ]},
-    { k: "w3", topic: "Use of English · Countable or uncountable?", type: "write", title: "Now write a, an or some.", help: "[[Ahora escribe a, an o some.]] Countable → a / an · Uncountable → some", items: [
+    { k: "w3", topic: "Use of English · Countable or uncountable?", type: "write", title: "Now write a, an or some.", help: "[[Ahora escribe a, an o some.]] Countable → a / an · Uncountable → some", words: ["a", "an", "some"], items: [
       { q: "___ water", a: ["some"] },
       { q: "___ apple", a: ["an"] },
       { q: "___ banana", a: ["a"] },
@@ -557,7 +557,7 @@ window.UNITS = [
       { q: "There are too ___ people here.", o: ["much", "many"], a: 1 },
       { q: "There isn't ___ cake for everyone.", o: ["too", "enough"], a: 1 }
     ]},
-    { k: "w4", topic: "Use of English · much / many / too / enough", type: "write", title: "Now write much or many.", help: "[[Ahora escribe much o many.]] Countable → many · Uncountable → much", items: [
+    { k: "w4", topic: "Use of English · much / many / too / enough", type: "write", title: "Now write much or many.", help: "[[Ahora escribe much o many.]] Countable → many · Uncountable → much", words: ["much", "many"], items: [
       { q: "How ___ eggs do we need?", a: ["many"] },
       { q: "How ___ milk is there?", a: ["much"] },
       { q: "There are too ___ cars.", a: ["many"] },
@@ -606,7 +606,7 @@ window.UNITS = [
       { img: "1F954", q: "They're ___.", a: ["potatoes"], h: "p _ _ _ _ _ _ _" },
       { img: "1F36F", q: "It's ___.", a: ["honey"], h: "h _ _ _ _" },
     ] },
-    { k: 12, topic: "Write it! · a / an / some / any", type: "write", title: "Write a, an, some or any.", help: "[[Escribe a, an, some o any.]]", items: [
+    { k: 12, topic: "Write it! · a / an / some / any", type: "write", title: "Write a, an, some or any.", help: "[[Escribe a, an, some o any.]]", words: ["a", "an", "some", "any"], items: [
       { q: "I've got ___ orange in my bag.", a: ["an"] },
       { q: "Is there ___ cheese?", a: ["any"] },
       { q: "Can I have ___ water, please?", a: ["some"] },
@@ -700,7 +700,7 @@ window.UNITS = [
       { q: "My parents have got two children: me and my sister. My sister is their ___.", o: ["daughter", "son", "wife"], a: 0 },
       { q: "My mum is my dad's ___.", o: ["husband", "wife", "aunt"], a: 1 }
     ]},
-    { k: "w0", topic: "Use of English · Family", type: "write", title: "Now write the correct word.", help: "[[Ahora escribe la palabra correcta.]] Words: grandpa · aunt · cousin · son · husband", items: [
+    { k: "w0", topic: "Use of English · Family", type: "write", title: "Now write the correct word.", help: "[[Ahora escribe la palabra correcta.]]", words: ["grandpa", "aunt", "cousin", "son", "husband"], items: [
       { q: "My mum's father is my ___.", a: ["grandpa"] },
       { q: "My dad's sister is my ___.", a: ["aunt"] },
       { q: "My aunt's son is my ___.", a: ["cousin"] },
@@ -728,7 +728,7 @@ window.UNITS = [
       { q: "The red bike is ___. It's her bike.", o: ["her", "hers"], a: 1 },
       { q: "Their house is big. ___ is small.", o: ["Our", "Ours"], a: 1 }
     ]},
-    { k: "w2", topic: "Use of English · my / mine", type: "write", title: "Now write the correct word.", help: "[[Ahora escribe la palabra correcta.]] Words: my · mine · your · yours · hers", items: [
+    { k: "w2", topic: "Use of English · my / mine", type: "write", title: "Now write the correct word.", help: "[[Ahora escribe la palabra correcta.]]", words: ["my", "mine", "your", "yours", "hers"], items: [
       { q: "Is this pen ___? — No, it isn't mine.", a: ["yours"] },
       { q: "This is ___ room.", a: ["my"] },
       { q: "That bike is ___. It's Ana's.", a: ["hers"] },
@@ -756,7 +756,7 @@ window.UNITS = [
       { q: "My cousins ___ at the party.", o: ["wasn't", "weren't"], a: 1 },
       { q: "Was Grandma happy? — Yes, she ___.", o: ["was", "were"], a: 0 }
     ]},
-    { k: "w4", topic: "Use of English · was / were", type: "write", title: "Now write was or were.", help: "[[Ahora escribe was o were.]]", items: [
+    { k: "w4", topic: "Use of English · was / were", type: "write", title: "Now write was or were.", help: "[[Ahora escribe was o were.]]", words: ["was", "were"], items: [
       { q: "She ___ happy yesterday.", a: ["was"] },
       { q: "They ___ at the beach.", a: ["were"] },
       { q: "I ___ tired after school.", a: ["was"] },
@@ -798,7 +798,7 @@ window.UNITS = [
       { img: "1F3E0", q: "It's at ___", free: true },
       { img: "1F381", q: "Please bring ___", free: true }
     ]},
-    { k: 11, topic: "Write it! · mine / yours / his / hers", type: "write", title: "Write mine, yours, his, hers or ours.", help: "[[Escribe mine, yours, his, hers u ours.]]", items: [
+    { k: 11, topic: "Write it! · mine / yours / his / hers", type: "write", title: "Write mine, yours, his, hers or ours.", help: "[[Escribe mine, yours, his, hers u ours.]]", words: ["mine", "yours", "his", "hers", "ours"], items: [
       { q: "This is my bag. This bag is ___.", a: ["mine"] },
       { q: "That is your pen. That pen is ___.", a: ["yours"] },
       { q: "It's Sara's phone. It's ___.", a: ["hers"] },
@@ -1081,7 +1081,7 @@ window.UNITS = [
       { q: "She gives presents to everybody. She's ___.", o: ["generous", "jealous", "confident"], a: 0 },
       { q: "He isn't scared to speak in class. He's ___.", o: ["lazy", "confident", "jealous"], a: 1 }
     ]},
-    { k: "w0", topic: "Use of English · Personality", type: "write", title: "Now write the correct word.", help: "[[Ahora escribe la palabra correcta.]] Words: helpful · funny · lazy · generous · confident", items: [
+    { k: "w0", topic: "Use of English · Personality", type: "write", title: "Now write the correct word.", help: "[[Ahora escribe la palabra correcta.]]", words: ["helpful", "funny", "lazy", "generous", "confident"], items: [
       { q: "He tells great jokes. He's ___.", a: ["funny"] },
       { q: "She always does the washing-up. She's ___.", a: ["helpful"] },
       { q: "He stays in bed all day. He's ___.", a: ["lazy"] },
@@ -1094,7 +1094,7 @@ window.UNITS = [
       { q: "I played tennis ___ morning.", o: ["last", "ago", "yesterday"], a: 2 },
       { q: "They went to Paris ___ summer.", o: ["last", "ago", "yesterday"], a: 0 }
     ]},
-    { k: "w1", topic: "Use of English · Time words", type: "write", title: "Now write last, ago or yesterday.", help: "[[Ahora escribe last, ago o yesterday.]]", items: [
+    { k: "w1", topic: "Use of English · Time words", type: "write", title: "Now write last, ago or yesterday.", help: "[[Ahora escribe last, ago o yesterday.]]", words: ["last", "ago", "yesterday"], items: [
       { q: "I went to the cinema ___ week.", a: ["last"] },
       { q: "She called me three days ___.", a: ["ago"] },
       { q: "We played football ___ afternoon.", a: ["yesterday"] },
@@ -1118,7 +1118,7 @@ window.UNITS = [
       { q: "Did you play football? — No, I ___.", o: ["don't", "didn't", "wasn't"], a: 1 },
       { q: "I ___ go to the party.", o: ["didn't", "don't", "wasn't"], a: 0 }
     ]},
-    { k: "w4", topic: "Use of English · Questions", type: "write", title: "Now write the correct word.", help: "[[Ahora escribe la palabra correcta.]] Words: Did · did · didn't · go · see", items: [
+    { k: "w4", topic: "Use of English · Questions", type: "write", title: "Now write the correct word.", help: "[[Ahora escribe la palabra correcta.]]", words: ["did", "didn't", "go", "see"], items: [
       { q: "___ you like the film?", a: ["Did"] },
       { q: "Where ___ you go on holiday?", a: ["did"] },
       { q: "Did he ___ to school yesterday?", a: ["go"] },
@@ -1270,7 +1270,7 @@ window.UNITS = [
       { img: "1F6D2", q: "Mum ___ the shopping on Fridays.", o: ["makes", "does", "sets"], a: 1 },
       { img: "1F9F9", q: "Please ___ up your room!", o: ["tidy", "make", "do"], a: 0 }
     ]},
-    { k: "w1", topic: "Use of English · Housework", type: "write", title: "Now write the correct word.", help: "[[Ahora escribe la palabra correcta.]] Words: make · set · do · tidy · washing-up", items: [
+    { k: "w1", topic: "Use of English · Housework", type: "write", title: "Now write the correct word.", help: "[[Ahora escribe la palabra correcta.]]", words: ["make", "set", "do", "tidy", "washing-up"], items: [
       { q: "Please ___ your bed.", a: ["make"] },
       { q: "I ___ the table for dinner.", a: ["set"] },
       { q: "Can you ___ the shopping?", a: ["do"] },
@@ -1284,7 +1284,7 @@ window.UNITS = [
       { q: "___ you have to wear a uniform?", o: ["Do", "Does"], a: 0 },
       { q: "He ___ do the cooking. Mum does it.", o: ["don't have to", "doesn't have to"], a: 1 }
     ]},
-    { k: "w2", topic: "Use of English · have to", type: "write", title: "Now write have to, has to, don't have to or doesn't have to.", help: "[[Ahora escribe have to, has to, don't have to o doesn't have to.]]", items: [
+    { k: "w2", topic: "Use of English · have to", type: "write", title: "Now write have to, has to, don't have to or doesn't have to.", help: "[[Ahora escribe have to, has to, don't have to o doesn't have to.]]", words: ["have to", "has to", "don't have to", "doesn't have to"], items: [
       { q: "I ___ do my homework now.", a: ["have to"] },
       { q: "Tom ___ feed the cat every day.", a: ["has to"] },
       { q: "It's Saturday. We ___ get up early.", a: ["don't have to"] },
@@ -1304,7 +1304,7 @@ window.UNITS = [
       { q: "It's free. You ___ pay.", o: ["mustn't", "don't have to"], a: 1 },
       { q: "You ___ run near the swimming pool.", o: ["mustn't", "don't have to"], a: 0 }
     ]},
-    { k: "w4", topic: "Use of English · should / mustn't", type: "write", title: "Now write should, shouldn't or mustn't.", help: "[[Ahora escribe should, shouldn't o mustn't.]]", items: [
+    { k: "w4", topic: "Use of English · should / mustn't", type: "write", title: "Now write should, shouldn't or mustn't.", help: "[[Ahora escribe should, shouldn't o mustn't.]]", words: ["should", "shouldn't", "mustn't"], items: [
       { q: "You're tired. You ___ go to bed.", a: ["should"] },
       { q: "You ___ eat sweets every day.", a: ["shouldn't"] },
       { q: "You ___ cross the road here. It's dangerous!", a: ["mustn't"] },
@@ -1434,7 +1434,7 @@ window.UNITS = [
       { img: "26F7", q: "They ___ skiing in the mountains.", o: ["play", "go", "do"], a: 1 },
       { img: "1F3C0", q: "He ___ basketball at school.", o: ["plays", "goes", "does"], a: 0 }
     ]},
-    { k: "w0", topic: "Use of English · play, go or do?", type: "write", title: "Now write play, go or do.", help: "[[Ahora escribe play, go o do.]] play + ball games · go + -ing · do + karate, judo…", items: [
+    { k: "w0", topic: "Use of English · play, go or do?", type: "write", title: "Now write play, go or do.", help: "[[Ahora escribe play, go o do.]] play + ball games · go + -ing · do + karate, judo…", words: ["play", "go", "do"], items: [
       { q: "I ___ football with my friends.", a: ["play"] },
       { q: "We ___ cycling on Sundays.", a: ["go"] },
       { q: "They ___ judo after school.", a: ["do"] },
@@ -1461,7 +1461,7 @@ window.UNITS = [
       { q: "___ you sleeping at eleven?", o: ["Was", "Were"], a: 1 },
       { q: "What ___ he doing?", o: ["was", "were"], a: 0 }
     ]},
-    { k: "w2", topic: "Use of English · Past continuous", type: "write", title: "Now write was or were.", help: "[[Ahora escribe was o were.]]", items: [
+    { k: "w2", topic: "Use of English · Past continuous", type: "write", title: "Now write was or were.", help: "[[Ahora escribe was o were.]]", words: ["was", "were"], items: [
       { q: "I ___ reading at nine o'clock.", a: ["was"] },
       { q: "We ___ playing tennis.", a: ["were"] },
       { q: "___ she sleeping?", a: ["Was"] },
@@ -1480,7 +1480,7 @@ window.UNITS = [
       { q: "She was cooking when the phone ___.", o: ["rang", "was ringing"], a: 0 },
       { q: "While he ___ his bike, he saw a fox.", o: ["rode", "was riding"], a: 1 }
     ]},
-    { k: "w4", topic: "Use of English · when / while", type: "write", title: "Now write when or while.", help: "[[Ahora escribe when o while.]]", items: [
+    { k: "w4", topic: "Use of English · when / while", type: "write", title: "Now write when or while.", help: "[[Ahora escribe when o while.]]", words: ["when", "while"], items: [
       { q: "I was eating ___ my friend called.", a: ["when"] },
       { q: "___ we were swimming, it started to rain.", a: ["While","When"] },
       { q: "He was running ___ he saw a fox.", a: ["when"] },
@@ -1818,7 +1818,7 @@ window.UNITS = [
       { q: "They aren't going to ___ TV tonight.", o: ["watch", "watching", "watches"], a: 0 },
       { q: "___ you going to play tennis?", o: ["Is", "Are", "Do"], a: 1 }
     ]},
-    { k: "w2", topic: "Use of English · be going to", type: "write", title: "Now write am, is or are.", help: "[[Ahora escribe am, is o are.]]", items: [
+    { k: "w2", topic: "Use of English · be going to", type: "write", title: "Now write am, is or are.", help: "[[Ahora escribe am, is o are.]]", words: ["am", "is", "are"], items: [
       { q: "I ___ going to visit Rome.", a: ["am"] },
       { q: "My dad ___ going to buy a car.", a: ["is"] },
       { q: "They ___ going to play chess.", a: ["are"] },
@@ -1987,7 +1987,7 @@ window.UNITS = [
       { q: "The music was too loud. I've got a ___.", o: ["headache", "stomach ache", "toothache"], a: 0 },
       { q: "I fell. My knee ___.", o: ["hurt", "hurts", "hurting"], a: 1 }
     ]},
-    { k: "w1", topic: "Use of English · What's the matter?", type: "write", title: "Now write the correct word.", help: "[[Ahora escribe la palabra correcta.]] Words: headache · toothache · stomach ache · earache · hurts", items: [
+    { k: "w1", topic: "Use of English · What's the matter?", type: "write", title: "Now write the correct word.", help: "[[Ahora escribe la palabra correcta.]]", words: ["headache", "toothache", "stomach ache", "earache", "hurts"], items: [
       { q: "My tooth hurts. I've got ___.", a: ["toothache","a toothache"] },
       { q: "My head hurts. I've got a ___.", a: ["headache"] },
       { q: "I ate too much pizza. I've got a ___.", a: ["stomach ache","stomachache"] },
@@ -2000,7 +2000,7 @@ window.UNITS = [
       { q: "In the future, people ___ live on Mars.", o: ["will", "wills"], a: 0 },
       { q: "___ you be at home tonight?", o: ["Will", "Do"], a: 0 }
     ]},
-    { k: "w2", topic: "Use of English · will / won't", type: "write", title: "Now write will or won't.", help: "[[Ahora escribe will o won't.]]", items: [
+    { k: "w2", topic: "Use of English · will / won't", type: "write", title: "Now write will or won't.", help: "[[Ahora escribe will o won't.]]", words: ["will", "won't"], items: [
       { q: "I'm sure you ___ love this film.", a: ["will"] },
       { q: "It's sunny. It ___ rain today.", a: ["won't"] },
       { q: "In the future, robots ___ help us at home.", a: ["will"] },
@@ -2168,7 +2168,7 @@ window.UNITS = [
       { q: "She ___ her bike to school.", o: ["drives", "rides", "catches"], a: 1 },
       { q: "Quick! ___ the taxi!", o: ["Get on", "Get in", "Ride"], a: 1 }
     ]},
-    { k: "w1", topic: "Use of English · Travel verbs", type: "write", title: "Now write the correct word.", help: "[[Ahora escribe la palabra correcta.]] Words: missed · caught · drives · rides · get off", items: [
+    { k: "w1", topic: "Use of English · Travel verbs", type: "write", title: "Now write the correct word.", help: "[[Ahora escribe la palabra correcta.]]", words: ["missed", "caught", "drives", "rides", "get off"], items: [
       { q: "I ___ the train at eight o'clock. I wasn't late.", a: ["caught"] },
       { q: "Oh no! I ___ the bus!", a: ["missed"] },
       { q: "My uncle ___ a taxi. It's his job.", a: ["drives"] },
@@ -2185,7 +2185,7 @@ window.UNITS = [
       { q: "___ you ever eaten sushi?", o: ["Have", "Has", "Did"], a: 0 },
       { q: "He's never ___ to Japan.", o: ["went", "gone", "been"], a: 2 }
     ]},
-    { k: "w3", topic: "Use of English · Present perfect", type: "write", title: "Now write have or has.", help: "[[Ahora escribe have o has.]]", items: [
+    { k: "w3", topic: "Use of English · Present perfect", type: "write", title: "Now write have or has.", help: "[[Ahora escribe have o has.]]", words: ["have", "has"], items: [
       { q: "I ___ seen that film.", a: ["have"] },
       { q: "She ___ been to Paris.", a: ["has"] },
       { q: "We ___ finished our homework.", a: ["have"] },
