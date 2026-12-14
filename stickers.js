@@ -1,0 +1,32 @@
+// Meme stickers for Martín's album. `at` = total stars earned (spent or not) to unlock it.
+// img = OpenMoji code, or photo = Unsplash photo id (free Unsplash licence; `by` = photographer credit).
+window.STICKERS = [
+  { id: "67",     at: 15,   img: "1F937", top: "6", bottom: "7" },
+  { id: "donkey", at: 25,  photo: "photo-1602081114407-99c109e945c4", by: "Jacques Bopp", top: "SAY", bottom: "CHEESE!" },
+  { id: "w",      at: 35,  img: "1F3C6", top: "BIG", bottom: "W" },
+  { id: "pug",    at: 50,  photo: "photo-1453227588063-bb302b62f50b", by: "Matthew Henry", top: "HOMEWORK?", bottom: "NAH" },
+  { id: "gg",     at: 65,  img: "1F3AE", top: "GG", bottom: "EZ" },
+  { id: "goat2",  at: 80,  photo: "photo-1604076150017-48b528308aa3", by: "Strvnge Films", top: "BRO", bottom: "WHAT?" },
+  { id: "cook",   at: 100,  img: "1F468-200D-1F373", top: "LET HIM", bottom: "COOK" },
+  { id: "cat67",  at: 120,  photo: "photo-1561948955-570b270e7c36", by: "hang niu", top: "WHEN HE SAYS", bottom: "6 7" },
+  { id: "goat",   at: 140,  img: "1F410", top: "THE", bottom: "GOAT" },
+  { id: "sleepy", at: 160,  photo: "photo-1587463272361-565200f82b33", by: "Connor Home", top: "5 MORE", bottom: "MINUTES" },
+  { id: "aura",   at: 185, img: "1F60E", top: "+1000", bottom: "AURA" },
+  { id: "donkey2",at: 210, photo: "photo-1569506474518-ba135df90c6d", by: "Ansgar Scheffold", top: "ME AFTER", bottom: "ENGLISH CLASS" },
+  { id: "dead",   at: 240, img: "1F480", top: "I'M", bottom: "DEAD" },
+  { id: "catknow",at: 270, photo: "photo-1638947693941-669835e07b4c", by: "Yang", top: "I KNOW", bottom: "THE ANSWER" },
+  { id: "brain",  at: 300, img: "1F9E0", top: "BIG", bottom: "BRAIN" },
+  { id: "sus",    at: 330, img: "1F928", top: "", bottom: "SUS" },
+  { id: "noway",  at: 360, img: "1F631", top: "NO", bottom: "WAY" },
+  { id: "bro",    at: 400, img: "1F610", top: "BRO", bottom: "REALLY?" },
+  { id: "fire",   at: 440, img: "1F525", top: "ON", bottom: "FIRE" },
+  { id: "moon",   at: 480, img: "1F680", top: "TO THE", bottom: "MOON" },
+  { id: "boss",   at: 520, img: "1F451", top: "LIKE A", bottom: "BOSS" },
+  { id: "nerd",   at: 570, img: "1F913", top: "WELL", bottom: "ACTUALLY" },
+  { id: "gol",    at: 620, img: "26BD",  top: "", bottom: "GOOOOL" },
+  { id: "lol",    at: 680, img: "1F639", top: "", bottom: "LOL" },
+  { id: "chill",  at: 750, img: "1F60C", top: "CHILL", bottom: "MODE" },
+  { id: "saw",    at: 820, img: "1F648", top: "I SAW", bottom: "NOTHING" },
+  { id: "100",    at: 900, img: "1F4AF", top: "KEEP IT", bottom: "100" },
+  { id: "star",   at: 1000, img: "1F31F", top: "ENGLISH", bottom: "LEGEND" }
+];
