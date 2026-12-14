@@ -467,7 +467,7 @@ const FB=()=>'<button class="fold-b" aria-label="Fold or unfold">▾</button>';
 const TC=['#ff6b57','#3a86ff','#8338ec','#06a77d','#fb5607','#ff006e'];
 function theoryHTML(th){return (th||[]).map(b=>{const ti=(cur.theory||[]).indexOf(b);return `<section class="learn" data-f="t${ti}" style="--tc:${TC[ti%TC.length]}"><h3>${img(b.img)}<span class="tt">${esc(b.title)}</span>${PROFE?'<span class="seen">Not seen</span>':''}${b.listen?'':b.text?spk(b.text.map(t=>t.p).join(' ')):b.say?spk(b.say):''}${FB()}</h3>
  ${b.listen?`<div class="listen">${spk(b.text.map(t=>t.p).join(' '))}<span><b>Listen.</b> ${PROFE?'Press to play it on Martín’s computer.':'Press the button. You can listen again.'}</span></div>${PROFE?`<details class="script"><summary>Audio script (only you see this)</summary>${b.text.map(t=>`<p>${md(t.p)}</p>`).join('')}</details>`:''}`:''}
- ${b.text&&!b.listen?`<div class="read">${b.text.map(t=>`<div class="rp">${img(t.img)}<p>${md(t.p)}</p>${spk(t.p)}</div>`).join('')}</div>`:''}
+ ${b.text&&!b.listen?`<div class="read">${b.text.map(t=>`<div class="rp">${img(t.img)}<p>${md(t.p)}</p></div>`).join('')}</div>`:''}
  ${b.rule?`<div class="rule">${md(b.rule)}</div>`:''}
  ${b.steps?`<ol class="steps">${b.steps.map(x=>`<li><span>${md(x)}</span></li>`).join('')}</ol>`:''}
  ${b.cards?cardsHTML(b.cards):''}

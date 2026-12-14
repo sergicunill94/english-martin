@@ -12,7 +12,7 @@ for (const p of [...window.SESSIONS, ...window.REVIEW, ...(window.UNITS || [])])
     add(b.say);
     for (const c of [...(b.cards || []), ...(b.cards2 || []), ...(b.clocks || [])]) add(c.en);
     for (const e of b.examples || []) add(e);
-    if (!b.listen) for (const t of b.text || []) add(t.p);
+    /* readings: one audio for the whole text, none per paragraph */
     if (b.text && !b.listen) add(b.text.map(t => t.p).join(' '));
     if (b.listen) {
       // listening: one file with a different voice for each speaker; "Name:" is not read aloud
