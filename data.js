@@ -8,18 +8,18 @@ window.SESSIONS = [
       { t: "0–3'", what: "Warm-up chat: “What time do you get up? What time do you go to bed?”" },
       { t: "3–15'", what: "**Let's fix it!** (from Memory): exercises **1** (clocks: past / to, the short hand is the hour), **2** (13th / 30th), **3** (order of the day) and **4** (word order: exercise 9 from last class)." },
       { t: "15–25'", what: "From last class: exercise **5** (his day, with times). Then **Reading: Leo's birthday**: play the audio, he reads aloud. Exercises **6** and **7**." },
-      { t: "25–29'", what: "Theory **My things**: point at each card, he repeats. Exercise **8**." },
-      { t: "29–40'", what: "Theory **have got**: the table and the Careful box. Exercises **9**, **10** and **11**. Then ask him: “Have you got a bike? Has your mum got a car?”" },
-      { t: "40–47'", what: "**Reading: Noah's blog**. Exercise **12**, then he writes about himself in exercise **13**." },
-      { t: "47–52'", what: "Theory **I like / I'd like**. Exercise **14**." },
-      { t: "52–60'", what: "**Christmas!** Christmas words + exercise **15** (match game) and **16**: “What would you like for Christmas?” Finish lesson + Merry Christmas!" }
+      { t: "25–29'", what: "Theory **My things**: point at each card, he repeats. Exercise **8** (choose), then **9** (he writes the same words)." },
+      { t: "29–40'", what: "Theory **have got**: the table and the Careful box. Exercises **10** → **11** (have / has: choose, then write), **12** → **13** (haven't / hasn't: choose, then write) and **14**. Then ask him: “Have you got a bike? Has your mum got a car?”" },
+      { t: "40–47'", what: "**Reading: Noah's blog**. Exercise **15**, then he writes about himself in exercise **16**." },
+      { t: "47–52'", what: "Theory **I like / I'd like**. Exercise **17** (choose), then **18** (write)." },
+      { t: "52–60'", what: "**Christmas!** Christmas words + exercise **19** (match game) and **20**: “What would you like for Christmas?” Finish lesson + Merry Christmas!" }
     ],
     notes: [
-      "Short on time: skip exercise **7** or **13**, or mark them as **Homework** for the holidays.",
-      "New writing exercises **17** and **18** (have got, whole sentences): do them after exercise 11 if he is fast, or mark them as **Homework** for the holidays.",
+      "Short on time: skip exercise **7** or **16**, or mark them as **Homework** for the holidays.",
+      "Writing exercises **21** and **22** (have got, whole sentences): do them after exercise 14 if he is fast, or mark them as **Homework** for the holidays.",
       "Holidays: mark 2–3 exercises as Homework, close the class (Class: CLOSED) and tell him he can also do the Vocabulary flashcards.",
       "**'s** can be **is** or **has**: She's got a cat (= has). She's twelve (= is). Show it if he gets confused.",
-      "Dyslexia: let him read each sentence aloud before he chooses. Exercise 12 is free writing: short answers are fine."
+      "Dyslexia: let him read each sentence aloud before he chooses. Every choose exercise is followed by a write exercise with the same words: if writing is hard, let him look back at the choose exercise. Exercise 16 is free writing: short answers are fine."
     ]
   },
   theory: [
@@ -66,7 +66,7 @@ window.SESSIONS = [
         { img: "1F98E", en: "a lizard", es: "un lagarto" }
       ]
     },
-    { at: 8, title: "have got", img: "1F381",
+    { at: 9, title: "have got", img: "1F381",
       rule: "We use **have got** to say what is ours. [[Usamos have got para decir lo que tenemos.]]",
       table: { head: ["", "✓ Positive", "✗ Negative", "? Question"], rows: [
         ["I / you / we / they", "I **have got** ('ve got) a bike.", "I **haven't got** a bike.", "**Have** you **got** a bike?"],
@@ -81,7 +81,7 @@ window.SESSIONS = [
         "**She's got** a cat = She **has** got a cat. But **She's** twelve = She **is** twelve."
       ]
     },
-    { at: 11, title: "Reading: Noah's blog", img: "1F4AC", reading: true,
+    { at: 14, title: "Reading: Noah's blog", img: "1F4AC", reading: true,
       text: [
         { img: "1F466", p: "Hi! I'm Noah and I'm twelve. This is my blog about my things." },
         { img: "1F6F9", p: "I've got a skateboard. It's blue and it's my favourite thing! I haven't got a bike." },
@@ -90,7 +90,7 @@ window.SESSIONS = [
         { img: "1F415", p: "We've got a dog. His name is Rocky. He's big and very funny. I'd like a lizard too, but my dad says no!" }
       ]
     },
-    { at: 13, title: "I like and I'd like", img: "1F4AD",
+    { at: 16, title: "I like and I'd like", img: "1F4AD",
       table: { head: ["", "Meaning", "Example"], rows: [
         ["**I like**", "me gusta (always)", "I **like** apples. I **like** swimming."],
         ["**I'd like** (= I would like)", "me gustaría / quisiera (now, please)", "I**'d like** an apple, please."]
@@ -101,7 +101,7 @@ window.SESSIONS = [
       ],
       careful: [ "To ask for something in a shop or a café, say **I'd like … , please.** It is polite. [[Para pedir algo, di I'd like…, please. Es educado.]]" ]
     },
-    { at: 14, title: "Christmas!", img: "1F384",
+    { at: 18, title: "Christmas!", img: "1F384",
       rule: "Merry Christmas! [[¡Feliz Navidad!]]",
       cards: [
         { img: "1F384", en: "a Christmas tree", es: "un árbol de Navidad" },
@@ -117,7 +117,7 @@ window.SESSIONS = [
     }
   ],
   ex: [
-    { topic: "Let’s fix it: What time is it?", type: "choice", title: "Look at the clock. Choose the correct time.", help: "[[Mira el reloj. Elige la hora correcta.]] The short hand is the hour.", items: [
+    { k: 0, topic: "Let’s fix it: What time is it?", type: "choice", title: "Look at the clock. Choose the correct time.", help: "[[Mira el reloj. Elige la hora correcta.]] The short hand is the hour.", items: [
       { clock: [3, 15], q: "It's ___.", o: ["quarter to three", "quarter past three", "three past quarter"], a: 1, src: "s-2026-12-14|7|1" },
       { clock: [11, 0], q: "It's ___.", o: ["twelve o'clock", "half past eleven", "eleven o'clock"], a: 2, src: "s-2026-12-14|7|2" },
       { clock: [12, 50], q: "It's ___.", o: ["ten to one", "ten past twelve", "ten to twelve"], a: 0, src: "s-2026-12-14|7|3" },
@@ -127,28 +127,28 @@ window.SESSIONS = [
       { clock: [6, 15], q: "It's ___.", o: ["quarter to six", "quarter past six", "six past quarter"], a: 1 },
       { clock: [1, 50], q: "It's ___.", o: ["ten to one", "ten past two", "ten to two"], a: 2 }
     ]},
-    { topic: "Let’s fix it: Ordinal numbers", type: "choice", title: "Look at the number. Choose the correct word.", help: "[[Mira el número. Elige la palabra correcta.]]", items: [
+    { k: 1, topic: "Let’s fix it: Ordinal numbers", type: "choice", title: "Look at the number. Choose the correct word.", help: "[[Mira el número. Elige la palabra correcta.]]", items: [
       { q: "30th = ___", o: ["thirteenth", "thirty", "thirtieth"], a: 2, src: "s-2026-12-14|0|6" },
       { q: "13th = ___", o: ["thirteenth", "thirtieth", "third"], a: 0 },
       { q: "3rd = ___", o: ["thirteenth", "third", "three"], a: 1 },
       { q: "31st = ___", o: ["thirty-first", "thirteenth", "thirty-one"], a: 0 }
     ]},
-    { topic: "Let’s fix it: My day", type: "order", title: "Put the sentences in order. What do you do first?", help: "[[Ordena las frases. ¿Qué haces primero?]]", items: [
+    { k: 2, topic: "Let’s fix it: My day", type: "order", title: "Put the sentences in order. What do you do first?", help: "[[Ordena las frases. ¿Qué haces primero?]]", items: [
       { list: ["I get up", "I have breakfast", "I go to school", "I have lunch", "I get home", "I do my homework", "I have dinner", "I go to bed"], src: "s-2026-12-14|5|0" }
     ]},
-    { topic: "Let’s fix it: Sentences", type: "order", title: "Put the words in order to make a sentence.", help: "[[Ordena las palabras para formar una frase.]]", items: [
+    { k: 3, topic: "Let’s fix it: Sentences", type: "order", title: "Put the words in order to make a sentence.", help: "[[Ordena las palabras para formar una frase.]]", items: [
       { w: "My birthday is on the ninth of July", src: "s-2026-12-14|8|4" },
       { w: "I get up at half past seven" },
       { w: "I have lunch at two o'clock" },
       { w: "What time do you get up?" }
     ]},
-    { topic: "Your day", type: "write", title: "Complete the sentences about your day. Write the time.", help: "[[Completa las frases sobre tu día. Escribe la hora.]] Example: at half past seven", items: [
+    { k: 4, topic: "Your day", type: "write", title: "Complete the sentences about your day. Write the time.", help: "[[Completa las frases sobre tu día. Escribe la hora.]] Example: at half past seven", items: [
       { img: "23F0", q: "I get up ___", free: true },
       { img: "1F3EB", q: "I go to school ___", free: true },
       { img: "1F35D", q: "I have dinner ___", free: true },
       { img: "1F6CF", q: "I go to bed ___", free: true }
     ]},
-    { topic: "Reading", type: "choice", title: "Read the text. Are the sentences true or false?", help: "[[Lee el texto. ¿Las frases son verdaderas o falsas?]]", items: [
+    { k: 5, topic: "Reading", type: "choice", title: "Read the text. Are the sentences true or false?", help: "[[Lee el texto. ¿Las frases son verdaderas o falsas?]]", items: [
       { q: "Leo is twelve years old.", o: ["True", "False"], a: 0 },
       { q: "Leo's birthday is on the 3rd of May.", o: ["True", "False"], a: 1 },
       { q: "He gets up at seven o'clock.", o: ["True", "False"], a: 0 },
@@ -156,10 +156,10 @@ window.SESSIONS = [
       { q: "He plays football with Max.", o: ["True", "False"], a: 1 },
       { q: "There is a chocolate cake.", o: ["True", "False"], a: 0 }
     ]},
-    { topic: "Reading", type: "order", title: "Put the sentences in the order of Leo's day.", help: "[[Ordena las frases según el día de Leo.]]", items: [
+    { k: 6, topic: "Reading", type: "order", title: "Put the sentences in the order of Leo's day.", help: "[[Ordena las frases según el día de Leo.]]", items: [
       { list: ["Leo gets up.", "Leo has breakfast.", "Leo goes to school.", "Leo plays ping-pong.", "Leo has dinner.", "Leo goes to bed."] }
     ]},
-    { topic: "My things", type: "choice", title: "Look at the picture. Choose the correct word.", help: "[[Mira el dibujo. Elige la palabra correcta.]]", items: [
+    { k: 7, topic: "My things", type: "choice", title: "Look at the picture. Choose the correct word.", help: "[[Mira el dibujo. Elige la palabra correcta.]]", items: [
       { img: "1F6B2", q: "It's a ___.", o: ["bike", "camera", "phone"], a: 0 },
       { img: "1F4F7", q: "It's a ___.", o: ["TV", "camera", "laptop"], a: 1 },
       { img: "1F3A7", q: "They're ___.", o: ["headphones", "skateboards", "phones"], a: 0 },
@@ -167,7 +167,14 @@ window.SESSIONS = [
       { img: "1F6F9", q: "It's a ___.", o: ["skateboard", "bike", "lizard"], a: 0 },
       { img: "1F98E", q: "It's a ___.", o: ["cat", "lizard", "dog"], a: 1 }
     ]},
-    { topic: "have got", type: "choice", title: "Choose the correct word: have or has.", help: "[[Elige la palabra correcta: have o has.]] he / she / it → has", items: [
+    { k: "w7", topic: "My things", type: "write", title: "Now write the words.", help: "[[Ahora escribe las palabras.]] The letters help you.", items: [
+      { img: "1F4F7", q: "I've got a ___.", a: ["camera"], h: "c _ _ _ _ _" },
+      { img: "1F6F9", q: "My friend has got a ___.", a: ["skateboard"], h: "s _ _ _ _ _ _ _ _ _" },
+      { img: "1F98E", q: "My cousin has got a pet ___.", a: ["lizard"], h: "l _ _ _ _ _" },
+      { img: "1F3A7", q: "I listen to music with my ___.", a: ["headphones"], h: "h _ _ _ _ _ _ _ _ _" },
+      { img: "1F4BB", q: "My dad works on his ___.", a: ["laptop"], h: "l _ _ _ _ _" },
+    ] },
+    { k: 8, topic: "have got", type: "choice", title: "Choose the correct word: have or has.", help: "[[Elige la palabra correcta: have o has.]] he / she / it → has", items: [
       { img: "1F415", q: "I ___ got a dog.", o: ["have", "has"], a: 0 },
       { img: "1F408", q: "She ___ got a cat.", o: ["have", "has"], a: 1 },
       { img: "1F6B2", q: "We ___ got two bikes.", o: ["have", "has"], a: 0 },
@@ -175,21 +182,35 @@ window.SESSIONS = [
       { img: "1F3AE", q: "They ___ got a games console.", o: ["have", "has"], a: 0 },
       { img: "1F4F7", q: "Lucy's dad ___ got a camera.", o: ["have", "has"], a: 1 }
     ]},
-    { topic: "have got", type: "choice", title: "Choose the correct word: haven't or hasn't.", help: "[[Elige la palabra correcta: haven't o hasn't.]]", items: [
+    { k: "w8", topic: "have got", type: "write", title: "Now write have or has.", help: "[[Ahora escribe have o has.]] he / she / it → has", items: [
+      { q: "My mum ___ got a red car.", a: ["has"] },
+      { q: "I ___ got two sisters.", a: ["have"] },
+      { q: "Leo ___ got a ping-pong bat.", a: ["has"] },
+      { q: "You ___ got a nice bag.", a: ["have"] },
+      { q: "Our school ___ got a big garden.", a: ["has"] },
+    ] },
+    { k: 9, topic: "have got", type: "choice", title: "Choose the correct word: haven't or hasn't.", help: "[[Elige la palabra correcta: haven't o hasn't.]]", items: [
       { q: "I ___ got a lizard.", o: ["haven't", "hasn't"], a: 0 },
       { q: "He ___ got a laptop.", o: ["haven't", "hasn't"], a: 1 },
       { q: "We ___ got a garden.", o: ["haven't", "hasn't"], a: 0 },
       { q: "My sister ___ got a skateboard.", o: ["haven't", "hasn't"], a: 1 },
       { q: "You ___ got a pen. Here you are!", o: ["haven't", "hasn't"], a: 0 }
     ]},
-    { topic: "have got", type: "match", title: "Match the questions and the answers.", help: "[[Une las preguntas con las respuestas.]]", pairs: [
+    { k: "w9", topic: "have got", type: "write", title: "Now write haven't or hasn't.", help: "[[Ahora escribe haven't o hasn't.]]", items: [
+      { q: "My dad ___ got a bike.", a: ["hasn't","has not"] },
+      { q: "We ___ got a dog.", a: ["haven't","have not"] },
+      { q: "Lucy ___ got a phone.", a: ["hasn't","has not"] },
+      { q: "They ___ got a garden.", a: ["haven't","have not"] },
+      { q: "I ___ got a camera.", a: ["haven't","have not"] },
+    ] },
+    { k: 10, topic: "have got", type: "match", title: "Match the questions and the answers.", help: "[[Une las preguntas con las respuestas.]]", pairs: [
       ["Have you got a pet?", "Yes, I have. I've got a dog."],
       ["Has your sister got a phone?", "No, she hasn't."],
       ["Have your friends got bikes?", "Yes, they have."],
       ["Has your dad got a car?", "Yes, he has. It's red."],
       ["Have you got a skateboard?", "No, I haven't."]
     ]},
-    { topic: "Reading", type: "choice", title: "Read Noah's blog. Are the sentences true or false?", help: "[[Lee el blog de Noah. ¿Las frases son verdaderas o falsas?]]", items: [
+    { k: 11, topic: "Reading", type: "choice", title: "Read Noah's blog. Are the sentences true or false?", help: "[[Lee el blog de Noah. ¿Las frases son verdaderas o falsas?]]", items: [
       { q: "Noah has got a skateboard.", o: ["True", "False"], a: 0 },
       { q: "Noah has got a bike.", o: ["True", "False"], a: 1 },
       { q: "Noah has got a TV in his bedroom.", o: ["True", "False"], a: 1 },
@@ -197,13 +218,13 @@ window.SESSIONS = [
       { q: "Noah's family has got a cat.", o: ["True", "False"], a: 1 },
       { q: "Noah would like a lizard.", o: ["True", "False"], a: 0 }
     ]},
-    { topic: "About you", type: "write", title: "Write about you. Use have got or haven't got.", help: "[[Escribe sobre ti. Usa have got o haven't got.]] Example: I've got a bike. I haven't got a lizard.", items: [
+    { k: 12, topic: "About you", type: "write", title: "Write about you. Use have got or haven't got.", help: "[[Escribe sobre ti. Usa have got o haven't got.]] Example: I've got a bike. I haven't got a lizard.", items: [
       { img: "1F6B2", q: "A bike: I ___", free: true },
       { img: "1F4F1", q: "A phone: I ___", free: true },
       { img: "1F415", q: "A pet: I ___", free: true },
       { img: "1F3AE", q: "A games console: I ___", free: true }
     ]},
-    { topic: "I like / I'd like", type: "choice", title: "Choose the correct words: I like or I'd like.", help: "[[Elige las palabras correctas: I like o I'd like.]] I'd like = quisiera (now, please)", items: [
+    { k: 13, topic: "I like / I'd like", type: "choice", title: "Choose the correct words: I like or I'd like.", help: "[[Elige las palabras correctas: I like o I'd like.]] I'd like = quisiera (now, please)", items: [
       { q: "What's your favourite food? — ___ pizza.", o: ["I like", "I'd like"], a: 0 },
       { q: "Can I help you? — Yes, ___ an orange juice, please.", o: ["I like", "I'd like"], a: 1 },
       { q: "Do you want apple or banana? — ___ a banana, please.", o: ["I like", "I'd like"], a: 1 },
@@ -211,23 +232,30 @@ window.SESSIONS = [
       { q: "What would you like to eat? — ___ a cheese sandwich, please.", o: ["I like", "I'd like"], a: 1 },
       { q: "Which day of the week is the best? — ___ Fridays!", o: ["I like", "I'd like"], a: 0 }
     ]},
-    { topic: "Christmas", type: "match", title: "Match the Christmas words in English and Spanish.", help: "[[Une las palabras de Navidad en inglés y en español.]]", pairs: [
+    { k: "w13", topic: "I like / I'd like", type: "write", title: "Now write I like or I'd like.", help: "[[Ahora escribe I like o I'd like.]]", items: [
+      { q: "Do you like cats? — Yes, ___ cats.", a: ["I like"] },
+      { q: "What would you like to drink? — ___ some water, please.", a: ["I'd like"] },
+      { q: "What's your favourite sport? — ___ basketball.", a: ["I like"] },
+      { q: "Are you hungry? — Yes, ___ a sandwich, please.", a: ["I'd like"] },
+      { q: "Do you like music? — Yes, ___ rock music.", a: ["I like"] },
+    ] },
+    { k: 14, topic: "Christmas", type: "match", title: "Match the Christmas words in English and Spanish.", help: "[[Une las palabras de Navidad en inglés y en español.]]", pairs: [
       ["a Christmas tree", "un árbol de Navidad"], ["a present", "un regalo"], ["Father Christmas", "Papá Noel"],
       ["a snowman", "un muñeco de nieve"], ["a star", "una estrella"], ["a bell", "una campana"],
       ["a stocking", "un calcetín de Navidad"], ["a reindeer", "un reno"]
     ]},
-    { topic: "Christmas", type: "write", title: "Answer the questions about Christmas.", help: "[[Responde las preguntas sobre la Navidad.]] Example: I'd like a new skateboard.", items: [
+    { k: 15, topic: "Christmas", type: "write", title: "Answer the questions about Christmas.", help: "[[Responde las preguntas sobre la Navidad.]] Example: I'd like a new skateboard.", items: [
       { img: "1F381", q: "What would you like for Christmas? I'd like ___", free: true },
       { img: "1F384", q: "Have you got a Christmas tree at home? ___", free: true }
     ]},
-    { topic: "Write it! · have got", type: "write", title: "Write have got or has got.", help: "[[Escribe have got o has got.]] he / she / it → has got", items: [
+    { k: 16, topic: "Write it! · have got", type: "write", title: "Write have got or has got.", help: "[[Escribe have got o has got.]] he / she / it → has got", items: [
       { q: "I ___ a bike.", a: ["have got"] },
       { q: "My sister ___ a phone.", a: ["has got","'s got"] },
       { q: "We ___ a big garden.", a: ["have got"] },
       { q: "Leo ___ a skateboard.", a: ["has got","'s got"] },
       { q: "They ___ two cats.", a: ["have got"] },
     ] },
-    { topic: "Write it! · have got", type: "write", title: "Make the sentences negative. Write the whole sentence.", help: "[[Haz las frases negativas. Escribe la frase entera.]] haven't got / hasn't got", items: [
+    { k: 17, topic: "Write it! · have got", type: "write", title: "Make the sentences negative. Write the whole sentence.", help: "[[Haz las frases negativas. Escribe la frase entera.]] haven't got / hasn't got", items: [
       { q: "I've got a dog. → ___", a: ["I haven't got a dog."] },
       { q: "She's got a laptop. → ___", a: ["She hasn't got a laptop."] },
       { q: "We've got a car. → ___", a: ["We haven't got a car."] },

@@ -320,8 +320,8 @@ mark.vb{background:linear-gradient(transparent 62%,#ffb703 62%);color:inherit;pa
 
 <main><div class="wrap" id="page"><p class="empty">Loading…</p></div></main>
 
-<script src="data.js?v=1797276075"></script>
-<script src="units.js?v=1797276399"></script>
+<script src="data.js?v=1797281433"></script>
+<script src="units.js?v=1797281433"></script>
 <script src="rides.js?v=1797257669"></script>
 <script src="avatar.js?v=1797257560"></script>
 <script src="stickers.js?v=1797254919"></script>
@@ -418,13 +418,13 @@ const clock=(h,m)=>{const r=d=>d*Math.PI/180,ha=r((h%12)*30+m*.5),ma=r(m*6);let 
 function liveEx(){return Object.entries(S.live||{}).sort((a,b)=>a[0]<b[0]?-1:1).map(([key,e],i)=>({ei:key,live:true,type:e.type,title:e.type==='write'?'Write the answer.':'Choose the correct word.',items:[{q:e.q,o:e.o,a:e.a}]}))}
 function genPages(){return Object.entries(S.gen||{}).map(([id,g])=>({id,title:g.title||'Next lesson',date:g.date||'Next class',kind:'s',gen:true,made:g.made||0,from:g.from,theory:g.theory||[],ex:g.ex||[]})).sort((a,b)=>b.made-a.made)}
 const CLOSED=()=>!PROFE&&!!S.closed;
-function hwPage(){const ex=[];const base=[...genPages(),...PAGES];for(const p in S.hw||{})for(const e in S.hw[p]){if(!S.hw[p][e])continue;const pg=base.find(x=>mpath(x.id)===p),x=pg&&pg.ex[+e];if(!x)continue;
+function hwPage(){const ex=[];const base=[...genPages(),...PAGES];for(const p in S.hw||{})for(const e in S.hw[p]){if(!S.hw[p][e])continue;const pg=base.find(x=>mpath(x.id)===p),x=pg&&pg.ex.find((y,i)=>(y.k!=null?String(y.k):String(i))===e);if(!x)continue;
  const c=JSON.parse(JSON.stringify(x));if(c.type==='match')c.src=c.pairs.map((q,i)=>(x.src||[])[i]||`${pg.id}|${e}|m${i}`);else c.items=c.items.map((it,k)=>({...it,src:it.src||`${pg.id}|${e}|${k}`}));
  c.hk=`${p}~${e}`;c.from=pg.kind==='s'?pg.date:pg.title;ex.push(c)}
  return {id:'homework',title:'Homework',kind:'h',ex}}
 function allPages(){if(CLOSED()){const h=hwPage();return [{...h,ex:h.ex.map(e=>({...e,ei:e.hk}))},{id:'vocab',title:'Vocabulary',kind:'v',ex:[]}]}
  const lv=liveEx(),list=[];if(lv.length||PROFE)list.push({id:'live',title:'Now',kind:'l',ex:lv});if(PROFE)list.push({id:'plan',title:'Year plan',kind:'p',ex:[]},{id:'memory',title:'Memory',kind:'p',ex:[]});list.push({id:'vocab',title:'Vocabulary',kind:'v',ex:[]});const hp=hwPage();if(hp.ex.length||PROFE)list.push({...hp,ex:hp.ex.map(e=>({...e,ei:e.hk}))});
- return list.concat([...genPages(),...PAGES].map(p=>({...p,ex:p.ex.map((e,i)=>({...e,ei:p.kind==='h'?e.hk:String(i)}))})))}
+ return list.concat([...genPages(),...PAGES].map(p=>({...p,ex:p.ex.map((e,i)=>({...e,ei:p.kind==='h'?e.hk:e.k!=null?String(e.k):String(i)}))})))}
 let cur=null,builtSig='';
 const total=ex=>ex.type==='match'?ex.pairs.length:ex.items.filter(i=>!i.free).length;
 const tokensOf=it=>it.list||it.w.split(' ');
@@ -596,7 +596,7 @@ function finishLesson(at){
   else ex.items=xs.map(x=>({...x.sn.it,src:x.src}));
   fix.push(ex)}
  // 2) the exercises and theory we did not reach
- const from=Math.max(0,at-1),rest=src.ex.slice(from).map(({ei,...e})=>e);
+ const from=Math.max(0,at-1),rest=src.ex.slice(from).map(({ei,k,...e})=>e);
  const th=(src.theory||[]).filter(b=>(b.at||0)>=from&&(b.at||0)<src.ex.length+1).map(b=>({...b,at:(b.at||0)-from+fix.length}));
  if(fix.length)th.unshift({title:'Let’s fix it!',img:'1F527',rule:'Last time these were tricky. Let’s try them again! [[La última vez esto costó. ¡Probemos otra vez!]]',at:0});
  if(!fix.length&&!rest.length){write({...bf,['fin/'+src.id]:{at,t:Date.now()}});return}
