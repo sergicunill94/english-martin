@@ -6,7 +6,7 @@ require('../units.js');
 const speechText = t => String(t).replace(/\[\[.*?\]\]/g, '').replace(/\*\*/g, '').replace(/_{3,}/g, '...').replace(/→/g, ',').replace(/\s+/g, ' ').trim();
 const H = t => { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) } return (h >>> 0).toString(16) };
 const out = new Map();
-const add = t => { if (!t) return; const c = speechText(t); if (c && !out.has(H(c))) out.set(H(c), c) };
+const add = t => { if (!t || /_{3,}/.test(t)) return; /* sentences with a gap ___ have no speaker button */ const c = speechText(t); if (c && !out.has(H(c))) out.set(H(c), c) };
 for (const p of [...window.SESSIONS, ...window.REVIEW, ...(window.UNITS || [])]) {
   for (const b of [...(p.theory || []), ...((window.REVIEW_THEORY || {})[p.id] || [])]) {
     add(b.say);
