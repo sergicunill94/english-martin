@@ -37,7 +37,7 @@ window.SESSIONS = [
         { clock: [11, 50], en: "ten to twelve" }
       ]
     },
-    { at: 5, title: "Reading: Leo's birthday", img: "1F4D6", reading: true,
+    { at: 5, title: "Reading: Leo's birthday", voice: "teen_boy", img: "1F4D6", reading: true,
       text: [
         { img: "1F466", p: "Hi! My name is Leo. I'm twelve years old and I live in Sitges, near the beach. My birthday is on the 3rd of March." },
         { img: "1F95E", p: "On my birthday, I get up at seven o'clock. I have breakfast with my family: pancakes and orange juice. Yum!" },
@@ -81,7 +81,7 @@ window.SESSIONS = [
         "**She's got** a cat = She **has** got a cat. But **She's** twelve = She **is** twelve."
       ]
     },
-    { at: 14, title: "Reading: Noah's blog", img: "1F4AC", reading: true,
+    { at: 14, title: "Reading: Noah's blog", voice: "teen_boy", img: "1F4AC", reading: true,
       text: [
         { img: "1F466", p: "Hi! I'm Noah and I'm twelve. This is my blog about my things." },
         { img: "1F6F9", p: "I've got a skateboard. It's blue and it's my favourite thing! I haven't got a bike." },
@@ -338,7 +338,7 @@ window.SESSIONS = [
       ],
       examples: [ "What time is it? — **It's** half past seven.", "I get up **at** seven o'clock." ]
     },
-    { at: 10, title: "Reading: Leo's birthday", img: "1F4D6", reading: true,
+    { at: 10, title: "Reading: Leo's birthday", voice: "teen_boy", img: "1F4D6", reading: true,
       text: [
         { img: "1F466", p: "Hi! My name is Leo. I'm twelve years old and I live in Sitges, near the beach. My birthday is on the 3rd of March." },
         { img: "1F95E", p: "On my birthday, I get up at seven o'clock. I have breakfast with my family: pancakes and orange juice. Yum!" },

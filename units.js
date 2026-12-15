@@ -53,7 +53,7 @@ window.UNITS = [
         "But **after** am / is / are: I'm **never** late."
       ]
     },
-    { at: 9, title: "Reading: Pablo's crazy collection", img: "1F4D6", reading: true,
+    { at: 9, title: "Reading: Pablo's crazy collection", voice: "teen_boy", img: "1F4D6", reading: true,
       text: [
         { img: "1F466", p: "Hi! I'm Pablo and I'm thirteen. I live in Valencia with my mum, my dad and my little sister, Ana." },
         { img: "1F3F7", p: "I've got a very unusual hobby. I collect football socks! I've got fifty-two pairs from teams all over the world." },
@@ -70,7 +70,7 @@ window.UNITS = [
         { v: "bf_alice:kid", p: "Hi, I'm Mia. I've got a dog called Max, so every afternoon I take him to the park. I also take lots of photos of him. I never play online games. I think they're boring." }
       ]
     },
-    { at: 13, title: "Writing: My week", img: "1F4DD", reading: true,
+    { at: 13, title: "Writing: My week", voice: "teen_girl", img: "1F4DD", reading: true,
       rule: "Read Nora's text. Then write about **your** week. [[Lee el texto de Nora. Luego escribe sobre tu semana.]]",
       text: [
         { img: "1F467", p: "On Mondays I usually go to my art club. I love drawing! On Wednesdays I play volleyball with my friends." },
@@ -255,7 +255,7 @@ window.UNITS = [
       rule2: "**look, sound, smell, taste** + adjective: That jacket **looks** great! The pizza **smells** good! [[look, sound, smell, taste + adjetivo.]]",
       careful: [ "Some verbs are almost never in -ing: **know, like, want, need, understand**. I **know** the answer (not: I'm knowing)." ]
     },
-    { at: 10, title: "Reading: Saturday at the market", img: "1F4D6", reading: true,
+    { at: 10, title: "Reading: Saturday at the market", voice: "teen_girl", img: "1F4D6", reading: true,
       text: [
         { img: "1F467", p: "Hi, it's Sofia! It's Saturday morning and I'm writing this on my phone. I'm at the market with my grandma." },
         { img: "1F6D2", p: "Every Saturday my grandma buys fruit and vegetables here. They're cheap and they taste great." },
@@ -278,7 +278,7 @@ window.UNITS = [
         { p: "Boy: OK, I'll take it. Thank you!" }
       ]
     },
-    { at: 14, title: "Writing: A message to a friend", img: "1F4DD", reading: true,
+    { at: 14, title: "Writing: A message to a friend", voice: "teen_boy", img: "1F4DD", reading: true,
       rule: "Read Max's message. Then write a message: where are you and what are you doing? [[Lee el mensaje de Max. Luego escribe un mensaje: ¿dónde estás y qué estás haciendo?]]",
       text: [
         { img: "1F466", p: "Hi Leo! I'm in town with my dad. We're at a sports shop. Dad is looking for new trainers and I'm trying on a football shirt. It looks great! See you later, Max." }
@@ -458,7 +458,7 @@ window.UNITS = [
       ]},
       examples: [ "There's **too much** sugar in my tea!", "There are**n't enough** chairs for everyone." ]
     },
-    { at: 11, title: "Reading: My brother the chef", img: "1F4D6", reading: true,
+    { at: 11, title: "Reading: My brother the chef", voice: "teen_girl", img: "1F4D6", reading: true,
       text: [
         { img: "1F466", p: "My big brother Dani is sixteen and he loves cooking. Every Sunday he makes lunch for the family." },
         { img: "1F35D", p: "Last Sunday he made pasta with tomato sauce. But there was too much salt in it! Dad drank a lot of water." },
@@ -480,7 +480,7 @@ window.UNITS = [
         { p: "Girl: And can we have the bill, please?" }
       ]
     },
-    { at: 15, title: "Writing: My favourite meal", img: "1F4DD", reading: true,
+    { at: 15, title: "Writing: My favourite meal", voice: "teen_girl", img: "1F4DD", reading: true,
       rule: "Read the model. Then write about your favourite meal. [[Lee el modelo. Luego escribe sobre tu comida favorita.]]",
       text: [
         { img: "1F355", p: "My favourite meal is pizza. I like it with cheese, mushrooms and a lot of tomato. I don't like it spicy. We usually have pizza on Friday evenings. It's delicious!" }
@@ -658,7 +658,7 @@ window.UNITS = [
       ]},
       examples: [ "Were you at school yesterday? — **Yes, I was.** / **No, I wasn't.**" ]
     },
-    { at: 11, title: "Reading: The day Grandpa got lost", img: "1F4D6", reading: true,
+    { at: 11, title: "Reading: The day Grandpa got lost", voice: "teen_boy", img: "1F4D6", reading: true,
       text: [
         { img: "1F474", p: "Last summer, my grandpa Luis was with us on holiday in the mountains. One afternoon he wasn't in the house." },
         { img: "1F61F", p: "Mum was very worried. My cousins and I were scared too. It was six o'clock and it was very cold." },
@@ -679,7 +679,7 @@ window.UNITS = [
         { p: "Dad: Use mine. It's in the garage." }
       ]
     },
-    { at: 15, title: "Writing: An invitation", img: "1F4DD", reading: true,
+    { at: 15, title: "Writing: An invitation", voice: "teen_boy", img: "1F4DD", reading: true,
       rule: "Read Tina's invitation. Then write your own. Say what, when and where. [[Lee la invitación de Tina. Luego escribe la tuya. Di qué, cuándo y dónde.]]",
       text: [
         { img: "1F389", p: "Hi Liam! Would you like to come to my party? It's on Saturday at five o'clock at my house, 12 Park Street. It's my cousin's birthday. Please bring some music! Hope you can come. Tina" }
@@ -875,7 +875,7 @@ window.UNITS = [
         { v: "bf_alice:kid", p: "My name's Mia. For me it's the garden. We've got a tree and I often sit under it and read. Yesterday I watched the birds there for an hour. It was amazing!" }
       ]
     },
-    { at: 14, title: "Writing: Last weekend", img: "1F4DD", reading: true,
+    { at: 14, title: "Writing: Last weekend", voice: "teen_girl", img: "1F4DD", reading: true,
       rule: "Read Hugo's blog post. Then write about your weekend. [[Lee el post del blog de Hugo. Luego escribe sobre tu fin de semana.]]",
       text: [ { img: "1F466", p: "Last weekend I stayed at my grandparents' house. On Saturday we played cards and I helped my grandma in the garden. On Sunday it rained, so we watched a film. It was really relaxing!" } ]
     },
@@ -1042,7 +1042,7 @@ window.UNITS = [
       ]},
       careful: [ "After **did** the verb is normal: Did you **see**…? (not: Did you saw)", "**a friend of mine** = one of my friends." ]
     },
-    { at: 9, title: "Reading: How we met", img: "1F4D6", reading: true,
+    { at: 9, title: "Reading: How we met", voice: "teen_boy", img: "1F4D6", reading: true,
       text: [
         { img: "1F466", p: "My name is Carlos and my best friend is Ahmed. We met three years ago on the first day at a new school." },
         { img: "1F3EB", p: "I didn't know anybody and I was really nervous. At lunch I sat alone. Then a boy came to my table and said: 'Can I sit here?' That was Ahmed." },
@@ -1062,7 +1062,7 @@ window.UNITS = [
         { p: "Anna: I made a cake for my grandma. She loved it!" }
       ]
     },
-    { at: 13, title: "Writing: An apology", img: "1F4DD", reading: true,
+    { at: 13, title: "Writing: An apology", voice: "teen_boy", img: "1F4DD", reading: true,
       rule: "Read Jake's message. Then write an apology. Say sorry, explain and offer something. [[Lee el mensaje de Jake. Luego escribe una disculpa. Pide perdón, explica y ofrece algo.]]",
       text: [ { img: "1F4E7", p: "Hi Lisa, I'm really sorry I forgot your birthday. It was a terrible thing to do. I had a lot of homework and I didn't look at my phone. I've got a present for you. Can we meet on Friday? Jake" } ]
     },
@@ -1238,7 +1238,7 @@ window.UNITS = [
         { p: "Ben: I think so. I sleep better now!" }
       ]
     },
-    { at: 14, title: "Writing: Housework at my house", img: "1F4DD", reading: true,
+    { at: 14, title: "Writing: Housework at my house", voice: "teen_girl", img: "1F4DD", reading: true,
       rule: "Read Kate's paragraph. Then write about your house. [[Lee el párrafo de Kate. Luego escribe sobre tu casa.]]",
       text: [ { img: "1F467", p: "At my house I have to set the table every evening and I have to tidy my room on Saturdays. I don't have to do the cooking. My brother has to walk the dog. I think we should all help at home." } ]
     },
@@ -1415,7 +1415,7 @@ window.UNITS = [
         { v: "bf_alice:kid", p: "My name's Paula. I go swimming every morning before school. I'm not very competitive. I just like being in the water. It's relaxing." }
       ]
     },
-    { at: 14, title: "Writing: A sports story", img: "1F4DD", reading: true,
+    { at: 14, title: "Writing: A sports story", voice: "teen_boy", img: "1F4DD", reading: true,
       rule: "Read the model. Then write a short story about a sports moment. [[Lee el modelo. Luego escribe una historia corta sobre un momento deportivo.]]",
       text: [ { img: "1F3C0", p: "Last month I was playing basketball with my team. At first we were losing. Then, while the other team was talking, I scored three points! Finally, we won. I was really happy." } ]
     },
@@ -1596,7 +1596,7 @@ window.UNITS = [
         { p: "On Sunday, it's going to be very windy everywhere, and in the mountains it will be freezing. Take a warm jacket!" }
       ]
     },
-    { at: 14, title: "Writing: An amazing place", img: "1F4DD", reading: true,
+    { at: 14, title: "Writing: An amazing place", voice: "teen_girl", img: "1F4DD", reading: true,
       rule: "Read Lina's email. Then write about an amazing place you know. [[Lee el correo de Lina. Luego escribe sobre un lugar increíble que conozcas.]]",
       text: [ { img: "1F3DD", p: "Hi Sam! I'm on holiday in Menorca. It's a beautiful island. The beaches are whiter than in my town and the sea is warmer. Yesterday was the hottest day of the year! Love, Lina" } ]
     },
@@ -1763,7 +1763,7 @@ window.UNITS = [
       ]},
       careful: [ "He plays tennis **well** (not: He plays well tennis)." ]
     },
-    { at: 9, title: "Reading: A new town", img: "1F4D6", reading: true,
+    { at: 9, title: "Reading: A new town", voice: "teen_girl", img: "1F4D6", reading: true,
       text: [
         { img: "1F467", p: "Hi, I'm Alice! Big news: in two months we're going to move to Edinburgh, in Scotland. My mum has got a new job there." },
         { img: "1F3F0", p: "Edinburgh has got a famous castle on a hill. I'm going to visit it in the first week. There are lots of museums too." },
@@ -1782,7 +1782,7 @@ window.UNITS = [
         { p: "Annie: I'd love to. Let's meet at the bus station at one o'clock." }
       ]
     },
-    { at: 13, title: "Writing: My plans", img: "1F4DD", reading: true,
+    { at: 13, title: "Writing: My plans", voice: "teen_boy", img: "1F4DD", reading: true,
       rule: "Read Emily's email. Then write about your plans. [[Lee el correo de Emily. Luego escribe sobre tus planes.]]",
       text: [ { img: "1F4E7", p: "Hi Luke! Guess what? This summer we're going to Sydney, Australia! I'm going to learn to surf and we're going to visit the famous Opera House. On Saturday I'm buying a new swimsuit. Write soon! Emily" } ]
     },
@@ -2135,7 +2135,7 @@ window.UNITS = [
         { p: "Leo: I've never eaten sushi. Can we go to a Japanese restaurant?" }
       ]
     },
-    { at: 14, title: "Writing: Someone I admire", img: "1F4DD", reading: true,
+    { at: 14, title: "Writing: Someone I admire", voice: "teen_girl", img: "1F4DD", reading: true,
       rule: "Read the model. Then write about someone you admire. [[Lee el modelo. Luego escribe sobre alguien a quien admiras.]]",
       text: [ { img: "1F475", p: "I admire my aunt Clara. She was born in Girona in 1980. She's a doctor and she has worked in many countries. She has helped lots of people. She has never stopped learning. I want to be like her." } ]
     },

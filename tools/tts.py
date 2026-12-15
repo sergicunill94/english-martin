@@ -2,6 +2,8 @@
 # Usage: python3 tools/tts.py /path/to/kokoro.onnx /path/to/voices.bin [voice]
 import json, os, subprocess, sys, tempfile
 import soundfile as sf
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from qvoice import qwen_voice, cache_path
 from kokoro_onnx import Kokoro
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 model, voices = sys.argv[1], sys.argv[2]
@@ -14,8 +16,17 @@ for it in items:
     if os.path.exists(out): continue
     if it.get('parts'):
         import numpy as np
-        chunks = []
+        chunks, sr = [], 24000
+        missing = [pt for pt in it['parts'] if qwen_voice(pt['v']) and not os.path.exists(cache_path(qwen_voice(pt['v']), pt['t']))]
+        if missing: print('skip (run tools/tts_qwen.py first):', it['t'][:50]); continue
         for pt in it['parts']:
+            qv = qwen_voice(pt['v'])
+            if qv:  # a teenager: the clip made by tts_qwen.py, resampled to Kokoro's rate
+                with tempfile.NamedTemporaryFile(suffix='.wav') as o:
+                    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', cache_path(qv, pt['t']), '-ar', '24000', '-ac', '1', o.name], check=True)
+                    x, sr = sf.read(o.name, dtype='float32')
+                chunks += [x, np.zeros(int(sr * it.get('gap', 0.6)), dtype=x.dtype)]
+                continue
             vv, kid = pt['v'].split(':')[0], pt['v'].endswith(':kid')
             x, sr = k.create(pt['t'], voice=vv, speed=0.95 if kid else 0.9, lang='en-gb' if vv.startswith('b') else 'en-us')
             if kid:  # a child's voice: raise the pitch, keep the speed
@@ -24,7 +35,7 @@ for it in items:
                     sf.write(i.name, x, sr)
                     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', i.name, '-af', f'asetrate={int(sr*f)},aresample={sr},atempo={1/f:.4f}', o.name], check=True)
                     x, _ = sf.read(o.name, dtype='float32')
-            chunks += [x, np.zeros(int(sr * 0.6), dtype=x.dtype)]
+            chunks += [x, np.zeros(int(sr * it.get('gap', 0.6)), dtype=x.dtype)]
         a = np.concatenate(chunks)
     else:
         a, sr = k.create(it['t'], voice=voice, speed=0.9, lang='en-gb')

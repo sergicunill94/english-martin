@@ -13,7 +13,9 @@ for (const p of [...window.SESSIONS, ...window.REVIEW, ...(window.UNITS || [])])
     for (const c of [...(b.cards || []), ...(b.cards2 || []), ...(b.clocks || [])]) add(c.en);
     for (const e of b.examples || []) add(e);
     /* readings: one audio for the whole text, none per paragraph */
-    if (b.text && !b.listen) add(b.text.map(t => t.p).join(' '));
+    if (b.text && !b.listen && !b.voice) add(b.text.map(t => t.p).join(' '));
+    // a reading told by a teenager: read by that voice (Qwen, see tools/tts_qwen.py), one part per paragraph
+    if (b.text && !b.listen && b.voice) { const full = speechText(b.text.map(t => t.p).join(' ')); out.set(H(full), { t: full, parts: b.text.map(t => ({ v: b.voice, t: speechText(t.p) })), gap: 0.4 }) }
     if (b.listen) {
       // listening: one file with a different voice for each speaker; "Name:" is not read aloud
       const cast = b.cast || {}, full = speechText(b.text.map(t => t.p).join(' '));
