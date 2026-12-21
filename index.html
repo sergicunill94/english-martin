@@ -345,7 +345,7 @@ mark.vb{background:linear-gradient(transparent 62%,#ffb703 62%);color:inherit;pa
 
 <main><div class="wrap" id="page"><p class="empty">Loading…</p></div></main>
 
-<script src="data.js?v=1797865160"></script>
+<script src="data.js?v=1797870083"></script>
 <script src="units.js?v=1797282351"></script>
 <script src="rides.js?v=1797257669"></script>
 <script src="avatar.js?v=1797866935"></script>
@@ -388,7 +388,7 @@ const codeOf=t=>{t=String(t||'').trim();const m=t.match(/[?&]c=([A-Za-z0-9]+)/);
 function stuHTML(){const L=stuList();
  return `<h2 class="ptitle">Students</h2><p class="pdate">Choose a student to open their class · only you see this · ${TKEY?'the list is saved online (your teacher link)':'the list is saved on this computer'}</p>
  <section class="ex add"><div class="exh"><h3>Your students</h3></div>${L.length?`<ul class="stul">${L.map((x,i)=>`<li class="${x.c===ROOM?'on':''}"><b>${esc(x.n)}${x.c===ROOM?' · now':''}</b>${x.c===ROOM?'':`<a class="btn" href="${tLink(x.c)}">Open</a>`}<button class="btn lite" data-stcopy="${x.c}">Copy student link</button><button class="btn lite" data-stren="${i}">Rename</button><button class="btn lite" data-stdel="${i}">Remove</button></li>`).join('')}</ul>`:'<p class="help">No students yet. Add one below.</p>'}</section>
- <section class="ex add"><div class="exh"><h3>Your teacher link</h3></div>${TKEY?`<p class="help">Open this link on any computer: you will see all your students here. Save it in your bookmarks. Never give it to a student.</p><div class="stadd"><input class="input" readonly value="${esc(tLink(''))}"><button class="btn lite" id="stlink">Copy</button></div>`:`<p class="help">Now your list is only on this computer. Save it online to see it on every computer.</p><button class="btn" id="stmk">Save my list online</button>`}</section>
+ <section class="ex add"><div class="exh"><h3>Your teacher link</h3></div>${TKEY?`<p class="help">Open this link on any computer: you will see all your students here. Save it in your bookmarks. Never give it to a student.</p><div class="stadd"><input class="input" readonly value="${esc(tLink(''))}"><button class="btn lite" id="stlink">Copy</button></div>`:`<p class="help">This computer doesn't know your teacher link yet. Paste it here once (it has <b>t=</b> in it) and all your students will appear, now and every time.</p><div class="stadd"><input class="input" id="sttk" placeholder="Your teacher link"><button class="btn" id="stmk">Connect</button></div>`}</section>
  <section class="ex add"><div class="exh"><h3>Add a student</h3></div><p class="help">Write the name and press Add: a new private link is made. If the student already has a link (for example, from another computer), paste it too.</p><div class="stadd"><input class="input" id="stn" placeholder="Name" autocomplete="off"><input class="input" id="stc" placeholder="Their link (only if they already have one)" autocomplete="off"><button class="btn" id="stadd">Add</button></div><p class="help">Each student has their own stars, answers, Memory, vocabulary and homework. The lessons are the same for everyone. “Remove” only takes them off this list: their data is kept.</p></section>`}
 const getp=p=>p.split('/').reduce((o,k)=>o==null?undefined:o[k],S);
 function setp(path,v){const ks=path.split('/');let o=S;for(let i=0;i<ks.length-1;i++){if(typeof o[ks[i]]!=='object'||o[ks[i]]===null)o[ks[i]]={};o=o[ks[i]]}if(v===null)delete o[ks[ks.length-1]];else o[ks[ks.length-1]]=v}
@@ -760,6 +760,9 @@ function apply(){comicObserve();
   if(ex.type==='match'){
    const ok=A.ok||{};
    sec.querySelectorAll('.m').forEach(m=>{const i=m.dataset.i;m.classList.toggle('ok',!!ok[i]);m.classList.toggle('sel',m.classList.contains('L')&&String(A.sel)===i&&!ok[i])});
+   /* matched pairs move to the top, side by side, in the same order in both columns */
+   sec.querySelectorAll('.col').forEach(col=>[...col.children].forEach((m,pos)=>{m.style.order=ok[m.dataset.i]?m.dataset.i:100+pos;m.style.minHeight=''}));
+   requestAnimationFrame(()=>{for(const i in ok){if(!ok[i])continue;const l=sec.querySelector(`.m.L[data-i="${i}"]`),r=sec.querySelector(`.m.R[data-i="${i}"]`);if(!l||!r)continue;const h=Math.max(l.offsetHeight,r.offsetHeight)+'px';l.style.minHeight=r.style.minHeight=h}});
   } else sec.querySelectorAll('.item').forEach(item=>{
    const k=item.dataset.k,it=ex.items[k],st=A[k]||{};
    if(ex.type==='choice'){
@@ -961,7 +964,7 @@ $('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
   const c=given||newCode();if(L.some(x=>x.c===c)){alert('This student is already in the list.');return}if(!given)try{await fetch(FB_CONFIG.databaseURL+'/rooms/'+c+'.json',{method:'PATCH',body:JSON.stringify({name:n,blank:true})})}catch(err){}L.push({n,c});stuSave(L);location.href=tLink(c)+'#students'};
  $('#page').addEventListener('click',async e=>{if(!cur||cur.id!=='students')return;const t=e.target.closest('button');if(!t)return;const L=stuList();
   if(t.id==='stadd')return stuAdd();
-  if(t.id==='stmk'){const k=newCode();ls.set('m-tkey',k);location.href=location.origin+location.pathname+'?'+(ROOM?'c='+ROOM+'&':'')+'t='+k+'&profe=1#students';return}
+  if(t.id==='stmk'){const v=$('#sttk').value,m=v.match(/[?&]t=([A-Za-z0-9]{24,})/)||v.trim().match(/^([A-Za-z0-9]{24,})$/);if(!m){alert('Paste your teacher link (it has t= in it).');$('#sttk').focus();return}ls.set('m-tkey',m[1]);location.href=location.origin+location.pathname+'?'+(ROOM?'c='+ROOM+'&':'')+'t='+m[1]+'&profe=1#students';return}
   if(t.id==='stlink'){try{await navigator.clipboard.writeText(tLink(''));t.textContent='Copied!'}catch(err){}setTimeout(()=>t.textContent='Copy',2500);return}
   if(t.dataset.stcopy){const u=location.origin+location.pathname+'?c='+t.dataset.stcopy;try{await navigator.clipboard.writeText(u);t.textContent='Copied!'}catch(err){t.textContent=u}setTimeout(()=>t.textContent='Copy student link',2500);return}
   if(t.dataset.stren!=null){const x=L[+t.dataset.stren],n=x&&prompt('New name:',x.n);if(!n||!n.trim())return;x.n=n.trim();stuSave(L);if(x.c===ROOM)write({name:x.n});applyName();render();return}

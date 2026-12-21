@@ -517,6 +517,48 @@ window.REVIEW = [
     { q: "___ you from Barcelona?", o: ["Am", "Is", "Are"], a: 2 },
     { q: "___ Lena from New York?", o: ["Am", "Is", "Are"], a: 1 },
     { q: "Tom and Jan ___ friends.", o: ["am", "is", "are"], a: 2 }
+  ]},
+  { topic: "Verb to be", type: "write", title: "Write am, is or are.", help: "[[Escribe am, is o are.]] I → am · he / she / it → is · we / you / they → are", words: ["am", "is", "are"], items: [
+    { q: "My brother ___ ten years old.", a: ["is"] },
+    { q: "I ___ in the kitchen.", a: ["am"] },
+    { q: "You ___ my best friend.", a: ["are"] },
+    { q: "The cats ___ under the bed.", a: ["are"] },
+    { q: "It ___ cold today.", a: ["is"] },
+    { q: "My grandma and I ___ at the park.", a: ["are"] }
+  ]},
+  { topic: "Verb to be: negative", type: "choice", title: "Choose the correct negative.", help: "[[Elige la forma negativa correcta.]] I'm not · he / she / it isn't · we / you / they aren't", items: [
+    { q: "I ___ tired.", o: ["'m not", "isn't", "aren't"], a: 0 },
+    { q: "My dad ___ at work.", o: ["'m not", "isn't", "aren't"], a: 1 },
+    { q: "We ___ late.", o: ["'m not", "isn't", "aren't"], a: 2 },
+    { q: "The pizza ___ hot.", o: ["'m not", "isn't", "aren't"], a: 1 },
+    { q: "My shoes ___ new.", o: ["'m not", "isn't", "aren't"], a: 2 }
+  ]},
+  { topic: "Verb to be: negative", type: "write", title: "Make the sentences negative.", help: "[[Escribe las frases en negativa.]] is → isn't · are → aren't · am → 'm not", words: ["'m not", "isn't", "aren't"], items: [
+    { q: "She is at school. → She ___ at school.", a: ["isn't", "is not"] },
+    { q: "They are hungry. → They ___ hungry.", a: ["aren't", "are not"] },
+    { q: "I am eleven. → I ___ eleven.", a: ["'m not", "am not"] },
+    { q: "The book is boring. → The book ___ boring.", a: ["isn't", "is not"] },
+    { q: "You are in my team. → You ___ in my team.", a: ["aren't", "are not"] }
+  ]},
+  { topic: "Verb to be: questions", type: "match", title: "Match the questions and the answers.", help: "[[Une las preguntas con las respuestas.]]", pairs: [
+    ["Are you happy?", "Yes, I am."],
+    ["Is your sister twelve?", "No, she isn't. She's nine."],
+    ["Are your friends at home?", "Yes, they are."],
+    ["Is the dog in the garden?", "No, it isn't."],
+    ["Is your dad a teacher?", "Yes, he is."]
+  ]},
+  { topic: "Verb to be: questions", type: "order", title: "Put the words in order to make a question.", help: "[[Ordena las palabras para formar una pregunta.]] Questions start with Am, Is or Are.", items: [
+    { w: "Are you from Spain?" },
+    { w: "Is your house big?" },
+    { w: "Are they in the car?" },
+    { w: "Is it your birthday today?" }
+  ]},
+  { topic: "Verb to be: short answers", type: "write", title: "Answer the questions. Write short answers.", help: "[[Contesta las preguntas con respuestas cortas.]] Yes, I am. · No, he isn't. · Yes, they are.", items: [
+    { q: "Are you twelve? → Yes, I ___.", a: ["am"], h: "✓ yes" },
+    { q: "Is Leo your cousin? → No, he ___.", a: ["isn't", "is not"], h: "✗ no" },
+    { q: "Are the girls at school? → Yes, they ___.", a: ["are"], h: "✓ yes" },
+    { q: "Is the door open? → No, it ___.", a: ["isn't", "is not"], h: "✗ no" },
+    { q: "Is your mum at home? → Yes, she ___.", a: ["is"], h: "✓ yes" }
   ]}
 ]},
 { id: "r-pronouns", title: "Pronouns",
