@@ -564,7 +564,7 @@ function render(){
  if(id&&id!==cur.id)history.replaceState(null,'',location.pathname+location.search+'#'+cur.id);
  builtSig=cur.kind==='l'?Object.keys(S.live||{}).join(','):'';
  renderNav();
- const sub={u:'Practice · Use of English, Reading, Listening, Writing and Speaking',h:PROFE?'Exercises for '+SN()+' to do at home. Mark them with the Homework button on any exercise.':'Your homework',s:cur.gen?'Lesson · '+esc(cur.date||'')+(cur.from?' · made from the lesson of '+esc(cur.from):''):'Lesson · '+esc(cur.date||''),l:'Exercises made during the class',w:'Draw here. We both see it at the same time.',r:'Review',p:'1 hour a week · only you see this',v:'Our words. They are marked in orange everywhere.'}[cur.kind];
+ const sub={u:'Practice · Use of English, Reading, Listening, Writing and Speaking',h:PROFE?'Exercises for '+SN()+' to do at home. Mark them with the Homework button on any exercise.':'Your homework',s:cur.gen?'Lesson · '+esc(cur.date||'')+(cur.from?' · made from the lesson of '+esc(cur.from):''):'Lesson · '+esc(cur.date||''),l:'Exercises made during the class',w:PROFE?'Draw here. '+SN()+' sees it at the same time (only you can draw).':'Look! Sergi draws here.',r:'Review',p:'1 hour a week · only you see this',v:'Our words. They are marked in orange everywhere.'}[cur.kind];
  const head=CLOSED()&&cur.kind==='h'?`<h2 class="ptitle">${img('1F319','moon')} It’s not class time yet!</h2><p class="pdate">${cur.ex.length?'Here is your homework. Good luck! 💪':'No homework now. See you in class! 👋'}</p>`:`<h2 class="ptitle">${esc(cur.title)}</h2><p class="pdate">${sub}</p>`;
  const credit=`<p class="credit">Illustrations: <a href="https://openmoji.org" target="_blank" rel="noopener">OpenMoji</a> (CC BY-SA 4.0)</p>`;
  const changed=$('#page').dataset.pid!==cur.id;$('#page').dataset.pid=cur.id;
@@ -636,7 +636,7 @@ const sameDay=t=>{if(!t)return false;const a=new Date(t),b=new Date();return a.t
 /* ---------- board: draw together (draw/<key> {c, w, p:"x,y;x,y…" in 1000×625, t}) ---------- */
 const WB_W=1000,WB_H=625,WB_COLS=['#1d2a2a','#1f6feb','#e63946','#2a9d8f','#f4a100','#8e44ad'];
 let wbCol=ls.get('m-wb-col',WB_COLS[0]),wbSize=+ls.get('m-wb-size','6'),wbErase=false,wbText=false,wbTx=null,wbLast=[40,40],wbCur=null,wbMine=[],wbT=null;
-function wbHTML(){return `<div class="wbbar" id="wbbar">${WB_COLS.map(c=>`<button class="sw" data-wc="${c}" style="background:${c}" aria-label="Colour"></button>`).join('')}<span class="wsep"></span>
+function wbHTML(){if(!PROFE)return `<div class="wb" id="wb"><canvas id="wbc"></canvas></div>`;return `<div class="wbbar" id="wbbar">${WB_COLS.map(c=>`<button class="sw" data-wc="${c}" style="background:${c}" aria-label="Colour"></button>`).join('')}<span class="wsep"></span>
  <button class="tb" data-ws="3">Thin</button><button class="tb" data-ws="6">Medium</button><button class="tb" data-ws="14">Thick</button><span class="wsep"></span>
  <button class="tb" id="wbtx">Aa Text</button><button class="tb" id="wber">Eraser</button><button class="tb" id="wbun">Undo</button>${PROFE?'<button class="tb" id="wbcl">Clear all</button>':''}</div><div class="wb" id="wb"><canvas id="wbc"></canvas></div>`}
 function wbTools(){const b=$('#wbbar');if(!b)return;b.querySelectorAll('[data-wc]').forEach(x=>x.classList.toggle('on',!wbErase&&x.dataset.wc===wbCol));b.querySelectorAll('[data-ws]').forEach(x=>x.classList.toggle('on',+x.dataset.ws===wbSize));$('#wber').classList.toggle('on',wbErase);$('#wbtx').classList.toggle('on',wbText);$('#wb').classList.toggle('txt',wbText)}
@@ -652,10 +652,11 @@ function wbDraw(){const c=$('#wbc');if(!c)return;const r=c.getBoundingClientRect
 const wbSend=(now)=>{if(!wbCur)return;const send=()=>{wbT=null;if(wbCur)write({['draw/'+wbCur.k]:wbCur.o})};if(now){clearTimeout(wbT);send()}else if(!wbT)wbT=setTimeout(send,80)};
 function wbInit(){wbTools();const c=$('#wbc');wbDraw();
  const pos=e=>{const r=c.getBoundingClientRect();return [Math.round((e.clientX-r.left)/r.width*WB_W),Math.round((e.clientY-r.top)/r.height*WB_H)]};
- c.onpointerdown=e=>{e.preventDefault();wbLast=pos(e);if(wbText){const [x,y]=pos(e);wbTxtAt(x,y);return}try{c.setPointerCapture(e.pointerId)}catch(err){}const [x,y]=pos(e),k=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ c.onpointerdown=e=>{e.preventDefault();if(!PROFE)return;wbLast=pos(e);if(wbText){const [x,y]=pos(e);wbTxtAt(x,y);return}try{c.setPointerCapture(e.pointerId)}catch(err){}const [x,y]=pos(e),k=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   wbCur={k,o:{c:wbErase?'E':wbCol,w:wbErase?Math.max(24,wbSize*4):wbSize,p:x+','+y,t:Date.now(),by:PROFE?'t':'s'},lx:x,ly:y};wbMine.push(k);wbDraw();wbSend()};
  c.onpointermove=e=>{if(!wbCur)return;const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const q of (ev.length?ev:[e])){const [x,y]=pos(q);if(Math.hypot(x-wbCur.lx,y-wbCur.ly)<2)continue;wbCur.o.p+=';'+x+','+y;wbCur.lx=x;wbCur.ly=y}wbDraw();wbSend()};
  c.onpointerup=c.onpointercancel=()=>{if(!wbCur)return;wbSend(true);const k=wbCur.k;setp('draw/'+k,wbCur.o);wbCur=null;wbDraw()};
+ if(!PROFE)return;
  $('#wbbar').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.wc){wbCol=b.dataset.wc;wbErase=false;if(wbTx)wbTxStyle();ls.set('m-wb-col',wbCol)}
   else if(b.dataset.ws){wbSize=+b.dataset.ws;if(wbTx)wbTxStyle();ls.set('m-wb-size',wbSize)}
@@ -674,7 +675,7 @@ function wbTxtAt(x,y){if(wbTx)wbTxEnd();const wb=$('#wb');if(!wb)return;const k=
  setTimeout(()=>el.focus(),0)}
 addEventListener('resize',()=>{if(cur&&cur.kind==='w'){wbDraw();wbTxStyle()}});
 /* on the board, just start typing: the text goes where you last clicked */
-addEventListener('keydown',e=>{if(!cur||cur.kind!=='w'||wbTx||e.ctrlKey||e.metaKey||e.altKey||e.key.length!==1||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+addEventListener('keydown',e=>{if(!PROFE||!cur||cur.kind!=='w'||wbTx||e.ctrlKey||e.metaKey||e.altKey||e.key.length!==1||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
  e.preventDefault();wbTxtAt(wbLast[0],wbLast[1]);const t=wbTx;if(!t)return;t.el.value=e.key;t.el.oninput()});
 /* ---------- memory: what Martín got wrong ---------- */
 let memSig='',genSig=null,closedSig=null;
