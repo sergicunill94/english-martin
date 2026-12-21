@@ -365,16 +365,22 @@ const PAGES=[...SES.map(s=>({...s,kind:'s'})),...UN.map(u=>({...u,kind:'u'})),..
 let S={};
 /* ---------- students (teacher's list, saved only on this computer) ---------- */
 const STU_K='m-students';
-const stuList=()=>{try{return JSON.parse(ls.get(STU_K,'[]'))||[]}catch(e){return []}};
-const stuSave=L=>ls.set(STU_K,JSON.stringify(L));
+/* the teacher's private key (?t=…, then remembered in this browser): the list lives in rooms/<key>/students, so every computer sees it */
+const TKEY=PROFE?((Q.get('t')||'').replace(/[^A-Za-z0-9]/g,'')||ls.get('m-tkey','')):'';if(PROFE&&Q.get('t')&&TKEY.length>=24)ls.set('m-tkey',TKEY);
+let stuRemote=null,stuPush=null;
+const stuLocal=()=>{try{return JSON.parse(ls.get(STU_K,'[]'))||[]}catch(e){return []}};
+const stuList=()=>(stuRemote||stuLocal()).filter(x=>x&&x.c).map(x=>({n:x.n,c:x.c}));
+const stuSave=L=>{ls.set(STU_K,JSON.stringify(L));if(stuRemote){stuRemote=L.slice()}if(stuPush)stuPush(L)};
+const tLink=c=>location.origin+location.pathname+'?'+(c?'c='+c+'&':'')+(TKEY?'t='+TKEY+'&':'')+'profe=1';
 const stuName=c=>{const x=stuList().find(x=>x.c===c);return x&&x.n};
 const SNraw=()=>(S&&S.name)||(PROFE&&stuName(ROOM))||'Martín';
 const SN=()=>esc(SNraw());
 const newCode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789',r=crypto.getRandomValues(new Uint32Array(28));return [...r].map(x=>A[x%A.length]).join('')};
 const codeOf=t=>{t=String(t||'').trim();const m=t.match(/[?&]c=([A-Za-z0-9]+)/);return (m?m[1]:t).replace(/[^A-Za-z0-9]/g,'')};
-function stuHTML(){const L=stuList(),base=location.origin+location.pathname;
- return `<h2 class="ptitle">Students</h2><p class="pdate">Choose a student to open their class · only you see this · the list is saved on this computer</p>
- <section class="ex add"><div class="exh"><h3>Your students</h3></div>${L.length?`<ul class="stul">${L.map((x,i)=>`<li class="${x.c===ROOM?'on':''}"><b>${esc(x.n)}${x.c===ROOM?' · now':''}</b>${x.c===ROOM?'':`<a class="btn" href="${base}?c=${x.c}&profe=1">Open</a>`}<button class="btn lite" data-stcopy="${x.c}">Copy student link</button><button class="btn lite" data-stren="${i}">Rename</button><button class="btn lite" data-stdel="${i}">Remove</button></li>`).join('')}</ul>`:'<p class="help">No students yet. Add one below.</p>'}</section>
+function stuHTML(){const L=stuList();
+ return `<h2 class="ptitle">Students</h2><p class="pdate">Choose a student to open their class · only you see this · ${TKEY?'the list is saved online (your teacher link)':'the list is saved on this computer'}</p>
+ <section class="ex add"><div class="exh"><h3>Your students</h3></div>${L.length?`<ul class="stul">${L.map((x,i)=>`<li class="${x.c===ROOM?'on':''}"><b>${esc(x.n)}${x.c===ROOM?' · now':''}</b>${x.c===ROOM?'':`<a class="btn" href="${tLink(x.c)}">Open</a>`}<button class="btn lite" data-stcopy="${x.c}">Copy student link</button><button class="btn lite" data-stren="${i}">Rename</button><button class="btn lite" data-stdel="${i}">Remove</button></li>`).join('')}</ul>`:'<p class="help">No students yet. Add one below.</p>'}</section>
+ <section class="ex add"><div class="exh"><h3>Your teacher link</h3></div>${TKEY?`<p class="help">Open this link on any computer: you will see all your students here. Save it in your bookmarks. Never give it to a student.</p><div class="stadd"><input class="input" readonly value="${esc(tLink(''))}"><button class="btn lite" id="stlink">Copy</button></div>`:`<p class="help">Now your list is only on this computer. Save it online to see it on every computer.</p><button class="btn" id="stmk">Save my list online</button>`}</section>
  <section class="ex add"><div class="exh"><h3>Add a student</h3></div><p class="help">Write the name and press Add: a new private link is made. If the student already has a link (for example, from another computer), paste it too.</p><div class="stadd"><input class="input" id="stn" placeholder="Name" autocomplete="off"><input class="input" id="stc" placeholder="Their link (only if they already have one)" autocomplete="off"><button class="btn" id="stadd">Add</button></div><p class="help">Each student has their own stars, answers, Memory, vocabulary and homework. The lessons are the same for everyone. “Remove” only takes them off this list: their data is kept.</p></section>`}
 const getp=p=>p.split('/').reduce((o,k)=>o==null?undefined:o[k],S);
 function setp(path,v){const ks=path.split('/');let o=S;for(let i=0;i<ks.length-1;i++){if(typeof o[ks[i]]!=='object'||o[ks[i]]===null)o[ks[i]]={};o=o[ks[i]]}if(v===null)delete o[ks[ks.length-1]];else o[ks[ks.length-1]]=v}
@@ -943,16 +949,18 @@ $('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
  $('#themeb').onclick=()=>write({theme:S.theme==='arcade'?null:'arcade'});
  $('#copy').onclick=async()=>{const u=location.origin+location.pathname+'?c='+ROOM;try{await navigator.clipboard.writeText(u);$('#copy').textContent='Copied!'}catch(e){$('#copy').textContent=u}setTimeout(()=>$('#copy').textContent='Student link',2500)};
  const stuAdd=()=>{const n=$('#stn').value.trim();if(!n){$('#stn').focus();return}const given=codeOf($('#stc').value),L=stuList();if(given&&given.length<24){alert('That link is not right: the code must have 24 letters or more.');return}
-  const c=given||newCode();if(L.some(x=>x.c===c)){alert('This student is already in the list.');return}L.push({n,c});stuSave(L);location.href=location.pathname+'?c='+c+'&profe=1#students'};
+  const c=given||newCode();if(L.some(x=>x.c===c)){alert('This student is already in the list.');return}L.push({n,c});stuSave(L);location.href=tLink(c)+'#students'};
  $('#page').addEventListener('click',async e=>{if(!cur||cur.id!=='students')return;const t=e.target.closest('button');if(!t)return;const L=stuList();
   if(t.id==='stadd')return stuAdd();
+  if(t.id==='stmk'){const k=newCode();ls.set('m-tkey',k);location.href=location.origin+location.pathname+'?'+(ROOM?'c='+ROOM+'&':'')+'t='+k+'&profe=1#students';return}
+  if(t.id==='stlink'){try{await navigator.clipboard.writeText(tLink(''));t.textContent='Copied!'}catch(err){}setTimeout(()=>t.textContent='Copy',2500);return}
   if(t.dataset.stcopy){const u=location.origin+location.pathname+'?c='+t.dataset.stcopy;try{await navigator.clipboard.writeText(u);t.textContent='Copied!'}catch(err){t.textContent=u}setTimeout(()=>t.textContent='Copy student link',2500);return}
   if(t.dataset.stren!=null){const x=L[+t.dataset.stren],n=x&&prompt('New name:',x.n);if(!n||!n.trim())return;x.n=n.trim();stuSave(L);if(x.c===ROOM)write({name:x.n});applyName();render();return}
   if(t.dataset.stdel!=null){const x=L[+t.dataset.stdel];if(!x||!confirm('Remove '+x.n+' from this list? Their data is kept, and you can add them again with their link.'))return;L.splice(+t.dataset.stdel,1);stuSave(L);render()}});
  $('#page').addEventListener('keydown',e=>{if(cur&&cur.id==='students'&&e.key==='Enter'&&(e.target.id==='stn'||e.target.id==='stc'))stuAdd()});
 }
 /* teacher: keep this room in the list and its name in the room */
-function stuSync(){if(!PROFE||!ROOM)return;const L=stuList(),x=L.find(x=>x.c===ROOM);if(!x){L.push({n:S.name||'Martín',c:ROOM});stuSave(L)}else if(x.n!==S.name)write({name:x.n});applyName()}
+function stuSync(){if(!PROFE||!ROOM)return;ls.set('m-last-c',ROOM);const L=stuList(),x=L.find(x=>x.c===ROOM);if(!x){L.push({n:S.name||'Martín',c:ROOM});stuSave(L)}else if(x.n!==S.name)write({name:x.n});applyName()}
 
 /* ---------- stars, stickers, bonus ---------- */
 const STK=window.STICKERS||[],BGS=['#ff6b57','#3a86ff','#8338ec','#06d6a0','#ffbe0b','#fb5607','#ff006e','#118ab2','#2a9d8f','#e76f51'];
@@ -1130,11 +1138,21 @@ if(PROFE){$('#stat2').style.cursor='pointer';$('#stat2').title='Go to where '+SN
 
 /* ---------- connect ---------- */
 applyName();render();gameState();
-if(!ROOM){setStat('Practice mode: nothing is shared',false)}
+let FBD=null;
+async function fbLoad(){if(!FBD){const [{initializeApp},D]=await Promise.all([import(`https://www.gstatic.com/firebasejs/${FBV}/firebase-app.js`),import(`https://www.gstatic.com/firebasejs/${FBV}/firebase-database.js`)]);FBD={D,db:D.getDatabase(initializeApp(FB_CONFIG))}}return FBD}
+/* teacher list: online, shared by all the teacher's computers */
+if(PROFE&&TKEY.length>=24){try{const {D,db}=await fbLoad(),lref=D.ref(db,`rooms/${TKEY}/students`);let firstL=true;
+  const push=L=>D.set(lref,L).catch(err=>setStat('List not saved: '+err.message,false));
+  D.onValue(lref,snap=>{const v=snap.val(),R=(Array.isArray(v)?v:Object.values(v||{})).filter(x=>x&&x.c);
+   if(firstL){firstL=false;const merged=R.slice();for(const x of stuLocal())if(!merged.some(y=>y.c===x.c))merged.push(x);if(ROOM&&!merged.some(y=>y.c===ROOM))merged.push({n:S.name||'Martín',c:ROOM});stuRemote=merged;stuPush=push;if(merged.length!==R.length)push(merged);
+    /* teacher link without a student: go to the last one used, else stay on Students */
+    if(!ROOM){const last=ls.get('m-last-c',''),go=merged.find(x=>x.c===last);if(go){location.replace(tLink(go.c)+location.hash);return}if(location.hash.slice(1)!=='students')location.hash='students'}}
+   else stuRemote=R;
+   ls.set(STU_K,JSON.stringify(stuRemote));applyName();if(cur&&cur.id==='students')render()})}catch(err){}}
+if(!ROOM){setStat(PROFE&&TKEY?'Choose a student in Students':'Practice mode: nothing is shared',false)}
 else{
  try{
-  const [{initializeApp},D]=await Promise.all([import(`https://www.gstatic.com/firebasejs/${FBV}/firebase-app.js`),import(`https://www.gstatic.com/firebasejs/${FBV}/firebase-database.js`)]);
-  const db=D.getDatabase(initializeApp(FB_CONFIG)),roomRef=D.ref(db,'rooms/'+ROOM);
+  const {D,db}=await fbLoad(),roomRef=D.ref(db,'rooms/'+ROOM);
   write=o=>D.update(roomRef,o).catch(err=>setStat('Not saved: '+err.message,false));
   let first=true;
   D.onValue(roomRef,snap=>{S=snap.val()||{};if(first){first=false;seen=null;lastSpoke=S.speak?S.speak.id:null;stuSync();render()}onState();updStat()},err=>setStat('Cannot connect: '+err.message,false));
