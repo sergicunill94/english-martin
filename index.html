@@ -105,6 +105,8 @@ main{padding:20px 16px 60px}
 .empty{color:var(--mute)}
 .pbar{position:sticky;top:0;z-index:30;background:#0a4f53;color:#fff;padding:8px 16px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .pbar[hidden]{display:none}
+.wbbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 12px}.wbbar .sw{width:44px;height:44px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 2px var(--line);padding:0}.wbbar .sw.on{box-shadow:0 0 0 4px var(--ink)}.wbbar .tb{min-height:44px;padding:4px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}.wbbar .tb.on{background:var(--ink);color:#fff;border-color:var(--ink)}.wbbar .wsep{width:10px}
+.wb{position:relative;background:#fff;border:3px solid var(--line);border-radius:18px;overflow:hidden;aspect-ratio:16/10;width:100%}.wb canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
 .pm{position:relative;display:inline-flex}.pbar #moreb.open{background:var(--sun);color:#1d2a2a}.pmore{position:absolute;top:calc(100% + 8px);left:0;z-index:40;background:#0a4f53;border-radius:0 14px 14px 14px;padding:10px;box-shadow:0 10px 26px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:stretch;gap:6px;width:240px}.pmore>button,.pmore>a,.pmore>.zgrp{width:100%;justify-content:flex-start}.pmore .zgrp .zl{flex:1}.pmore[hidden]{display:none}
 .pbar .wrap{display:flex;gap:6px;align-items:center;flex-wrap:wrap;position:relative}
 .pbar b{font-size:.7em;letter-spacing:.06em;color:var(--sun);margin-right:4px}
@@ -439,7 +441,7 @@ function hwPage(){const ex=[];const base=[...genPages(),...PAGES];for(const p in
  c.hk=`${p}~${e}`;c.from=pg.kind==='s'?pg.date:pg.title;ex.push(c)}
  return {id:'homework',title:'Homework',kind:'h',ex}}
 function allPages(){if(CLOSED()){const h=hwPage();return [{...h,ex:h.ex.map(e=>({...e,ei:e.hk}))},{id:'vocab',title:'Vocabulary',kind:'v',ex:[]}]}
- const lv=liveEx(),list=[];if(lv.length||PROFE)list.push({id:'live',title:'Now',kind:'l',ex:lv});if(PROFE)list.push({id:'plan',title:'Year plan',kind:'p',ex:[]},{id:'memory',title:'Memory',kind:'p',ex:[]},{id:'students',title:'Students',kind:'p',ex:[]});list.push({id:'vocab',title:'Vocabulary',kind:'v',ex:[]});const hp=hwPage();if(hp.ex.length||PROFE)list.push({...hp,ex:hp.ex.map(e=>({...e,ei:e.hk}))});
+ const lv=liveEx(),list=[];if(lv.length||PROFE)list.push({id:'live',title:'Now',kind:'l',ex:lv});if(PROFE)list.push({id:'plan',title:'Year plan',kind:'p',ex:[]},{id:'memory',title:'Memory',kind:'p',ex:[]},{id:'students',title:'Students',kind:'p',ex:[]});list.push({id:'vocab',title:'Vocabulary',kind:'v',ex:[]},{id:'board',title:'Board',kind:'w',ex:[]});const hp=hwPage();if(hp.ex.length||PROFE)list.push({...hp,ex:hp.ex.map(e=>({...e,ei:e.hk}))});
  return list.concat([...genPages(),...PAGES].map(p=>({...p,ex:p.ex.map((e,i)=>({...e,ei:p.kind==='h'?e.hk:e.k!=null?String(e.k):String(i)}))})))}
 let cur=null,builtSig='';
 const total=ex=>ex.type==='match'?ex.pairs.length:ex.items.filter(i=>!i.free).length;
@@ -461,7 +463,7 @@ function renderNav(){
  const ps=allPages(),a=p=>`<a href="#${p.id}" class="${p.id===cur.id?'on':''}${p.kind==='l'?' now':''}">${esc(p.title)}</a>`;
  const pp=ps.filter(p=>p.kind==='p'),ss=ps.filter(p=>p.kind==='s'),rr=ps.filter(p=>p.kind==='r'),uu=ps.filter(p=>p.kind==='u');
  const dd=(id,label,list)=>{const inIt=list.find(p=>p.id===cur.id);return `<div class="dd"><button class="ddb${inIt?' on':''}" data-dd="${id}">${label}${inIt?': '+esc(inIt.kind==='s'?inIt.date:inIt.title):''} ▾</button><div class="ddm" id="dd-${id}" hidden>${list.map(p=>`<a href="#${p.id}" class="${p.id===cur.id?'on':''}">${p.kind==='s'?`<b>${esc(p.date)}</b>${esc(p.title)}`:esc(p.title)}</a>`).join('')}</div></div>`};
- $('#nav').innerHTML=CLOSED()?ps.map(a).join(''):ps.filter(p=>p.kind==='l'||p.kind==='h').map(a).join('')+dd('s','Lessons',ss)+(uu.length?dd('u','Units',uu):'')+dd('r','Review',rr)+ps.filter(p=>p.kind==='v').map(a).join('')+(pp.length?dd('t','Teacher',pp):'');
+ $('#nav').innerHTML=CLOSED()?ps.map(a).join(''):ps.filter(p=>p.kind==='l'||p.kind==='h').map(a).join('')+dd('s','Lessons',ss)+(uu.length?dd('u','Units',uu):'')+dd('r','Review',rr)+ps.filter(p=>p.kind==='v'||p.kind==='w').map(a).join('')+(pp.length?dd('t','Teacher',pp):'');
 }
 const closeDD=()=>document.querySelectorAll('.ddm').forEach(m=>m.hidden=true);
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-dd]');if(b){const m=$('#dd-'+b.dataset.dd),was=m.hidden;closeDD();m.hidden=!was;return}if(e.target.closest('a'))closeDD()});
@@ -508,12 +510,13 @@ function render(){
  if(id&&id!==cur.id)history.replaceState(null,'',location.pathname+location.search+'#'+cur.id);
  builtSig=cur.kind==='l'?Object.keys(S.live||{}).join(','):'';
  renderNav();
- const sub={u:'Practice · Use of English, Reading, Listening, Writing and Speaking',h:PROFE?'Exercises for '+SN()+' to do at home. Mark them with the Homework button on any exercise.':'Your homework',s:cur.gen?'Lesson · '+esc(cur.date||'')+(cur.from?' · made from the lesson of '+esc(cur.from):''):'Lesson · '+esc(cur.date||''),l:'Exercises made during the class',r:'Review',p:'1 hour a week · only you see this',v:'Our words. They are marked in orange everywhere.'}[cur.kind];
+ const sub={u:'Practice · Use of English, Reading, Listening, Writing and Speaking',h:PROFE?'Exercises for '+SN()+' to do at home. Mark them with the Homework button on any exercise.':'Your homework',s:cur.gen?'Lesson · '+esc(cur.date||'')+(cur.from?' · made from the lesson of '+esc(cur.from):''):'Lesson · '+esc(cur.date||''),l:'Exercises made during the class',w:'Draw here. We both see it at the same time.',r:'Review',p:'1 hour a week · only you see this',v:'Our words. They are marked in orange everywhere.'}[cur.kind];
  const head=CLOSED()&&cur.kind==='h'?`<h2 class="ptitle">${img('1F319','moon')} It’s not class time yet!</h2><p class="pdate">${cur.ex.length?'Here is your homework. Good luck! 💪':'No homework now. See you in class! 👋'}</p>`:`<h2 class="ptitle">${esc(cur.title)}</h2><p class="pdate">${sub}</p>`;
  const credit=`<p class="credit">Illustrations: <a href="https://openmoji.org" target="_blank" rel="noopener">OpenMoji</a> (CC BY-SA 4.0)</p>`;
  const changed=$('#page').dataset.pid!==cur.id;$('#page').dataset.pid=cur.id;
  if(cur.kind==='p'){memSig=memKey();$('#page').innerHTML=(cur.id==='memory'?`<h2 class="ptitle">Memory</h2><p class="pdate">What ${SN()} got wrong · only you see this</p>`+memHTML():cur.id==='students'?stuHTML():head+yearHTML());if(changed){scrollTo(0,0);lastScroll=''}return}
  vocabSig=JSON.stringify([S.vocab||{},cur.kind==='v'?[S.srs||{},S.anki||{}]:0]);
+ if(cur.kind==='w'){if(!changed&&$('#wbc')){wbDraw();return}$('#page').innerHTML=head+wbHTML();wbInit();if(changed){scrollTo(0,0);lastScroll=''}return}
  if(cur.kind==='v'){$('#page').innerHTML=head+vocabHTML();if(changed){scrollTo(0,0);lastScroll=''}apply();return}
  const nFix=cur.ex.filter(e=>/^Let’s fix it/.test(e.topic||'')).length;
  const th=cur.theory||[],at=b=>b.at==null?0:b.at,last=th.filter(b=>at(b)>=cur.ex.length);
@@ -576,6 +579,36 @@ function watchSeen(){if(seenObs)seenObs.disconnect();if(PROFE||!window.Intersect
  seenObs=new IntersectionObserver(es=>{for(const e of es){const f=e.target.dataset.f,k=`seen/${cur.id}/${f}`;if(e.isIntersecting){if(!getp(k)&&!timers.has(f))timers.set(f,setTimeout(()=>{if(!getp(k))write({[k]:Date.now()})},2500))}else{clearTimeout(timers.get(f));timers.delete(f)}}},{threshold:.35});
  document.querySelectorAll('#page section.learn[data-f]').forEach(x=>seenObs.observe(x))}
 const sameDay=t=>{if(!t)return false;const a=new Date(t),b=new Date();return a.toDateString()===b.toDateString()};
+/* ---------- board: draw together (draw/<key> {c, w, p:"x,y;x,y…" in 1000×625, t}) ---------- */
+const WB_W=1000,WB_H=625,WB_COLS=['#1d2a2a','#1f6feb','#e63946','#2a9d8f','#f4a100','#8e44ad'];
+let wbCol=ls.get('m-wb-col',WB_COLS[0]),wbSize=+ls.get('m-wb-size','6'),wbErase=false,wbCur=null,wbMine=[],wbT=null;
+function wbHTML(){return `<div class="wbbar" id="wbbar">${WB_COLS.map(c=>`<button class="sw" data-wc="${c}" style="background:${c}" aria-label="Colour"></button>`).join('')}<span class="wsep"></span>
+ <button class="tb" data-ws="3">Thin</button><button class="tb" data-ws="6">Medium</button><button class="tb" data-ws="14">Thick</button><span class="wsep"></span>
+ <button class="tb" id="wber">Eraser</button><button class="tb" id="wbun">Undo</button>${PROFE?'<button class="tb" id="wbcl">Clear all</button>':''}</div><div class="wb" id="wb"><canvas id="wbc"></canvas></div>`}
+function wbTools(){const b=$('#wbbar');if(!b)return;b.querySelectorAll('[data-wc]').forEach(x=>x.classList.toggle('on',!wbErase&&x.dataset.wc===wbCol));b.querySelectorAll('[data-ws]').forEach(x=>x.classList.toggle('on',+x.dataset.ws===wbSize));$('#wber').classList.toggle('on',wbErase)}
+function wbStroke(g,k,o,sc){const pts=String(o.p||'').split(';').map(q=>q.split(',').map(Number)).filter(q=>q.length===2&&!isNaN(q[0]));if(!pts.length)return;
+ g.globalCompositeOperation=o.c==='E'?'destination-out':'source-over';g.strokeStyle=g.fillStyle=o.c==='E'?'#000':o.c;g.lineWidth=(o.w||6)*sc;g.lineCap=g.lineJoin='round';
+ if(pts.length===1){g.beginPath();g.arc(pts[0][0]*sc,pts[0][1]*sc,(o.w||6)*sc/2,0,7);g.fill();return}
+ g.beginPath();g.moveTo(pts[0][0]*sc,pts[0][1]*sc);for(let i=1;i<pts.length-1;i++){const mx=(pts[i][0]+pts[i+1][0])/2,my=(pts[i][1]+pts[i+1][1])/2;g.quadraticCurveTo(pts[i][0]*sc,pts[i][1]*sc,mx*sc,my*sc)}const l=pts[pts.length-1];g.lineTo(l[0]*sc,l[1]*sc);g.stroke()}
+function wbDraw(){const c=$('#wbc');if(!c)return;const r=c.getBoundingClientRect(),dpr=devicePixelRatio||1,W=Math.round(r.width*dpr),Hh=Math.round(r.height*dpr);if(!W)return;if(c.width!==W||c.height!==Hh){c.width=W;c.height=Hh}
+ const g=c.getContext('2d'),sc=W/WB_W;g.clearRect(0,0,W,Hh);const D=S.draw||{};
+ Object.entries(D).filter(([k])=>!wbCur||k!==wbCur.k).sort((a,b)=>(a[1].t||0)-(b[1].t||0)||(a[0]<b[0]?-1:1)).forEach(([k,o])=>wbStroke(g,k,o,sc));
+ if(wbCur)wbStroke(g,wbCur.k,wbCur.o,sc);g.globalCompositeOperation='source-over'}
+const wbSend=(now)=>{if(!wbCur)return;const send=()=>{wbT=null;if(wbCur)write({['draw/'+wbCur.k]:wbCur.o})};if(now){clearTimeout(wbT);send()}else if(!wbT)wbT=setTimeout(send,80)};
+function wbInit(){wbTools();const c=$('#wbc');wbDraw();
+ const pos=e=>{const r=c.getBoundingClientRect();return [Math.round((e.clientX-r.left)/r.width*WB_W),Math.round((e.clientY-r.top)/r.height*WB_H)]};
+ c.onpointerdown=e=>{e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(err){}const [x,y]=pos(e),k=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  wbCur={k,o:{c:wbErase?'E':wbCol,w:wbErase?Math.max(24,wbSize*4):wbSize,p:x+','+y,t:Date.now(),by:PROFE?'t':'s'},lx:x,ly:y};wbMine.push(k);wbDraw();wbSend()};
+ c.onpointermove=e=>{if(!wbCur)return;const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const q of (ev.length?ev:[e])){const [x,y]=pos(q);if(Math.hypot(x-wbCur.lx,y-wbCur.ly)<2)continue;wbCur.o.p+=';'+x+','+y;wbCur.lx=x;wbCur.ly=y}wbDraw();wbSend()};
+ c.onpointerup=c.onpointercancel=()=>{if(!wbCur)return;wbSend(true);const k=wbCur.k;setp('draw/'+k,wbCur.o);wbCur=null;wbDraw()};
+ $('#wbbar').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.wc){wbCol=b.dataset.wc;wbErase=false;ls.set('m-wb-col',wbCol)}
+  else if(b.dataset.ws){wbSize=+b.dataset.ws;ls.set('m-wb-size',wbSize)}
+  else if(b.id==='wber')wbErase=!wbErase;
+  else if(b.id==='wbun'){const D=S.draw||{};while(wbMine.length&&!D[wbMine[wbMine.length-1]])wbMine.pop();const k=wbMine.pop()||(PROFE?Object.keys(D).sort((a,b)=>(D[a].t||0)-(D[b].t||0)).pop():null);if(k)write({['draw/'+k]:null})}
+  else if(b.id==='wbcl'){if(confirm('Clear the whole board? (for both of you)'))write({draw:null})}
+  wbTools()}}
+addEventListener('resize',()=>{if(cur&&cur.kind==='w')wbDraw()});
 /* ---------- memory: what Martín got wrong ---------- */
 let memSig='',genSig=null,closedSig=null;
 const memKey=()=>JSON.stringify(S.mist||{});
@@ -714,6 +747,7 @@ const csig=JSON.stringify([!!S.closed,S.hw||{}]);if(csig!==closedSig){closedSig=
  if(!PROFE&&S.anki&&S.anki.on&&S.anki.start&&S.anki.start!==ankiSeen){ankiSeen=S.anki.start;if(cur.id!=='vocab'){location.hash='vocab';return}}
  if(cur&&allPages().some(p=>p.kind==='l')!==!!$('#nav a.now'))renderNav();
  if(cur)apply();
+ if(cur&&cur.kind==='w')wbDraw();
  followScroll();
  gameState();applyHl();
  const sp=S.speak;if(sp&&sp.id!==lastSpoke){lastSpoke=sp.id;if(!PROFE||audioBoth||!(S.here&&S.here.student)){if(sp.act==='pause'){if(!PROFE)pauseAud()}else if(sp.act==='resume'){if(!PROFE)resumeAud()}else say(sp.t)}}
