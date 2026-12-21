@@ -29,6 +29,7 @@
     // characters
     { id: "boy", slot: "base", name: "Martín", price: 0 },
     { id: "frog", slot: "base", name: "Frog", price: 20 },
+    { id: "axolotl", slot: "base", name: "Pink axolotl", price: 60 },
     { id: "cat", slot: "base", name: "Cat", price: 25 },
     { id: "goat", slot: "base", name: "Goat", price: 35 },
     { id: "zombie", slot: "base", name: "Zombie", price: 50 },
@@ -96,6 +97,22 @@
   const SHINE = `<path d="M48 76 C60 98 100 98 112 76 C104 90 56 90 48 76 Z" fill="#000" opacity=".1" stroke="none"/><ellipse cx="64" cy="36" rx="10" ry="6" fill="#fff" opacity=".35" stroke="none"/>`;
   function head(base, skin, w) {
     if (base === "frog") return `<ellipse cx="80" cy="62" rx="46" ry="34" fill="${skin}"/>${SHINE}<circle cx="60" cy="32" r="15" fill="${skin}"/><circle cx="100" cy="32" r="15" fill="${skin}"/><circle cx="60" cy="32" r="9" fill="#fff"/><circle cx="100" cy="32" r="9" fill="#fff"/><circle cx="62" cy="33" r="4.5" fill="${OL}" stroke="none"/><circle cx="102" cy="33" r="4.5" fill="${OL}" stroke="none"/><path d="M50 66 C64 86 96 86 110 66" fill="none" stroke-width="4"/><path d="M60 72 C70 82 90 82 100 72 Z" fill="#ff8fa3" stroke-width="3"/><ellipse cx="54" cy="60" rx="7" ry="4" fill="#ff6b6b" opacity=".35" stroke="none"/><ellipse cx="106" cy="60" rx="7" ry="4" fill="#ff6b6b" opacity=".35" stroke="none"/><circle cx="74" cy="54" r="1.8" fill="${OL}" stroke="none"/><circle cx="86" cy="54" r="1.8" fill="${OL}" stroke="none"/>`;
+    if (base === "axolotl") {
+      // pink axolotl: wide flat head, three feathery gills on each side, small dark eyes, long smile
+      const gill = (x0, y0, ang, len) => {
+        const r = ang * Math.PI / 180, ex = x0 + Math.cos(r) * len, ey = y0 + Math.sin(r) * len, nx = -Math.sin(r), ny = Math.cos(r);
+        let f = '';
+        for (let i = 1; i <= 6; i++) { const t = i / 7, px = x0 + (ex - x0) * t, py = y0 + (ey - y0) * t, l = 10 - i * 0.6;
+          f += `M${px.toFixed(1)} ${py.toFixed(1)} l${(nx * l + Math.cos(r) * 3).toFixed(1)} ${(ny * l + Math.sin(r) * 3).toFixed(1)} M${px.toFixed(1)} ${py.toFixed(1)} l${(-nx * l + Math.cos(r) * 3).toFixed(1)} ${(-ny * l + Math.sin(r) * 3).toFixed(1)} `; }
+        return `<path d="${f}" stroke="#ff8fb8" stroke-width="2.6" fill="none"/><path d="M${x0} ${y0} L${ex.toFixed(1)} ${ey.toFixed(1)}" stroke="${OL}" stroke-width="9"/><path d="M${x0} ${y0} L${ex.toFixed(1)} ${ey.toFixed(1)}" stroke="#ff6fa3" stroke-width="5"/>`;
+      };
+      let g = '';
+      for (const [a, l, y] of [[-135, 38, 40], [-172, 40, 56], [150, 36, 72]]) { g += gill(42, y, a, l); g += gill(118, y, 180 - a, l); }
+      return g + `<ellipse cx="80" cy="58" rx="46" ry="36" fill="${skin}"/>${SHINE}` +
+        [[62, 36], [70, 30], [92, 32], [100, 38], [86, 42], [74, 44]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#d98aa6" stroke="none"/>`).join('') +
+        `<circle cx="58" cy="56" r="7" fill="${OL}" stroke="none"/><circle cx="102" cy="56" r="7" fill="${OL}" stroke="none"/><circle cx="60" cy="53" r="2.4" fill="#fff" stroke="none"/><circle cx="104" cy="53" r="2.4" fill="#fff" stroke="none"/><circle cx="57" cy="57" r="3.2" fill="#3a6fd8" opacity=".55" stroke="none"/><circle cx="101" cy="57" r="3.2" fill="#3a6fd8" opacity=".55" stroke="none"/>` +
+        `<path d="M52 74 C66 84 94 84 108 74" fill="none" stroke-width="3.5"/><ellipse cx="46" cy="70" rx="7" ry="4" fill="#ff6fa3" opacity=".45" stroke="none"/><ellipse cx="114" cy="70" rx="7" ry="4" fill="#ff6fa3" opacity=".45" stroke="none"/>`;
+    }
     if (base === "cat") return `<path d="M44 38 L46 6 L70 22 Z" fill="${skin}"/><path d="M116 38 L114 6 L90 22 Z" fill="${skin}"/><path d="M50 30 L50 14 L64 24 Z" fill="#ff8fa3" stroke="none"/><path d="M110 30 L110 14 L96 24 Z" fill="#ff8fa3" stroke="none"/><circle cx="80" cy="56" r="40" fill="${skin}"/>${SHINE}<path d="M60 22 L64 34 M72 18 L74 32 M88 18 L86 32" stroke="#c9732f" stroke-width="5"/>${BROWS}${EYES(2, 2)}<path d="M76 70 L84 70 L80 75 Z" fill="#ff6b8a" stroke-width="2.5"/><path d="M80 75 C78 82 70 82 68 78 M80 75 C82 82 90 82 92 78" fill="none" stroke-width="3"/><path d="M50 70 L32 66 M50 76 L32 78 M110 70 L128 66 M110 76 L128 78" stroke-width="2.5"/>`;
     if (base === "goat") return `<path d="M54 30 C40 10 30 18 32 34 C40 26 46 28 52 38 Z" fill="#c8b89a"/><path d="M106 30 C120 10 130 18 128 34 C120 26 114 28 108 38 Z" fill="#c8b89a"/><path d="M42 50 L18 44 L30 60 Z" fill="${skin}"/><path d="M118 50 L142 44 L130 60 Z" fill="${skin}"/><ellipse cx="80" cy="58" rx="36" ry="42" fill="${skin}"/>${SHINE}<path d="M66 28 C72 36 88 36 94 28" fill="#d9cdb8" stroke-width="3"/>${BROWS}<ellipse cx="66" cy="58" rx="8" ry="10" fill="#ffd166" stroke-width="3"/><ellipse cx="94" cy="58" rx="8" ry="10" fill="#ffd166" stroke-width="3"/><rect x="61" y="56" width="11" height="4" rx="2" fill="${OL}" stroke="none"/><rect x="89" y="56" width="11" height="4" rx="2" fill="${OL}" stroke="none"/><ellipse cx="80" cy="84" rx="16" ry="11" fill="#f6c6c6" stroke-width="3"/><circle cx="74" cy="82" r="2" fill="${OL}" stroke="none"/><circle cx="86" cy="82" r="2" fill="${OL}" stroke="none"/><path d="M72 98 L80 116 L88 98 Z" fill="#d9cdb8" stroke-width="3"/>`;
     if (base === "zombie") return `<circle cx="80" cy="56" r="40" fill="${skin}"/>${SHINE}<path d="M44 44 C46 22 62 14 80 14 C100 14 116 24 118 44 L108 36 L100 46 L92 32 L82 44 L72 30 L64 44 L56 34 Z" fill="#3d3a4b"/><path d="M98 66 L110 70 M100 62 L102 72 M106 64 L108 74" stroke-width="2.5"/>${EYES(1, 1).replace('cx="94" cy="60" rx="8" ry="10" fill="#fff"', 'cx="94" cy="60" rx="9" ry="9" fill="#e9f5a1"')}<path d="M56 48 L72 46" stroke-width="5"/><path d="M104 46 L88 50" stroke-width="5"/><path d="M64 80 L70 76 L76 82 L82 76 L88 82 L94 76 L98 80" fill="none" stroke-width="3.5"/><path d="M84 80 C84 92 92 92 92 82" fill="#ff8fa3" stroke-width="2.5"/>`;
@@ -137,7 +154,7 @@
     const base = w.base || 'boy';
     const rd = w.ride && window.RIDES && window.RIDES[w.ride] ? window.RIDES[w.ride]() : null;
     const side = !!(rd && rd.side), straddle = rd && rd.legs && !rd.stand && !side, standing = !rd || rd.stand;
-    const skin = { frog: '#7ed957', cat: '#f4a259', goat: '#efe9e1', zombie: '#9cc59a', robot: '#b8c0cc', unicorn: '#ffffff' }[base] || SKINS[skinIdx || 0] || SKINS[0];
+    const skin = { frog: '#7ed957', axolotl: '#ffd3e1', cat: '#f4a259', goat: '#efe9e1', zombie: '#9cc59a', robot: '#b8c0cc', unicorn: '#ffffff' }[base] || SKINS[skinIdx || 0] || SKINS[0];
     const top = w.topc || topFill[w.top] || topFill["tee-red"];
     const legs = w.legc || legFill[w.legs] || legFill.jeans;
     const shoe = shoeFill[w.shoes] || shoeFill.white;
