@@ -1167,7 +1167,7 @@ else{
   const {D,db}=await fbLoad(),roomRef=D.ref(db,'rooms/'+ROOM);
   write=o=>D.update(roomRef,o).catch(err=>setStat('Not saved: '+err.message,false));
   let first=true;
-  D.onValue(roomRef,snap=>{S=snap.val()||{};if(first){if(!!S.blank!==BLANK){ls.set('m-blank-'+ROOM,S.blank?'1':'');location.reload();return}first=false;seen=null;lastSpoke=S.speak?S.speak.id:null;stuSync();render()}onState();updStat()},err=>setStat('Cannot connect: '+err.message,false));
+  D.onValue(roomRef,snap=>{S=snap.val()||{};if(first){if(!!S.blank!==BLANK){ls.set('m-blank-'+ROOM,S.blank?'1':'');location.reload();return}first=false;ankiSeen=S.anki&&S.anki.start||null;seen=null;lastSpoke=S.speak?S.speak.id:null;stuSync();render()}onState();updStat()},err=>setStat('Cannot connect: '+err.message,false));
   const me=D.ref(db,`rooms/${ROOM}/here/${PROFE?'profe':'student'}`);
   hereRef=o=>D.set(me,o);
   D.onValue(D.ref(db,'.info/connected'),s=>{if(s.val()){D.onDisconnect(me).remove();if(PROFE)D.set(me,true);else{lastHere='';reportHere()}}else setStat('Offline, reconnecting…',false)});
