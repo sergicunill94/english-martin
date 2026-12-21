@@ -357,9 +357,11 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(
 const Q=new URLSearchParams(location.search);
 const ROOM=(Q.get('c')||'').replace(/[^A-Za-z0-9]/g,'');
 const PROFE=Q.get('profe')==='1';
-const SES=window.SESSIONS||[],REV=window.REVIEW||[];
+/* a blank room (blank: true, e.g. a new student) starts from zero: no lessons, units, review or year plan from data.js */
+const BLANK=!!ROOM&&ls.get('m-blank-'+ROOM,'')==='1';
+const SES=BLANK?[]:window.SESSIONS||[],REV=BLANK?[]:window.REVIEW||[];
 const RT=window.REVIEW_THEORY||{};
-const UN=window.UNITS||[];
+const UN=BLANK?[]:window.UNITS||[];
 const PAGES=[...SES.map(s=>({...s,kind:'s'})),...UN.map(u=>({...u,kind:'u'})),...REV.map(r=>({...r,kind:'r',theory:RT[r.id]||r.theory}))];
 
 /* ---------- shared state ---------- */
@@ -462,7 +464,7 @@ function hwPage(){const ex=[];const base=[...genPages(),...PAGES];for(const p in
  c.hk=`${p}~${e}`;c.from=pg.kind==='s'?pg.date:pg.title;ex.push(c)}
  return {id:'homework',title:'Homework',kind:'h',ex}}
 function allPages(){if(CLOSED()){const h=hwPage();return [{...h,ex:h.ex.map(e=>({...e,ei:e.hk}))},{id:'vocab',title:'Vocabulary',kind:'v',ex:[]}]}
- const lv=liveEx(),list=[];if(lv.length||PROFE)list.push({id:'live',title:'Now',kind:'l',ex:lv});if(PROFE)list.push({id:'plan',title:'Year plan',kind:'p',ex:[]},{id:'memory',title:'Memory',kind:'p',ex:[]},{id:'students',title:'Students',kind:'p',ex:[]});list.push({id:'vocab',title:'Vocabulary',kind:'v',ex:[]},{id:'board',title:'Board',kind:'w',ex:[]});const hp=hwPage();if(hp.ex.length||PROFE)list.push({...hp,ex:hp.ex.map(e=>({...e,ei:e.hk}))});
+ const lv=liveEx(),list=[];if(lv.length||PROFE)list.push({id:'live',title:'Now',kind:'l',ex:lv});if(PROFE)list.push(...(BLANK?[]:[{id:'plan',title:'Year plan',kind:'p',ex:[]}]),{id:'memory',title:'Memory',kind:'p',ex:[]},{id:'students',title:'Students',kind:'p',ex:[]});list.push({id:'vocab',title:'Vocabulary',kind:'v',ex:[]},{id:'board',title:'Board',kind:'w',ex:[]});const hp=hwPage();if(hp.ex.length||PROFE)list.push({...hp,ex:hp.ex.map(e=>({...e,ei:e.hk}))});
  return list.concat([...genPages(),...PAGES].map(p=>({...p,ex:p.ex.map((e,i)=>({...e,ei:p.kind==='h'?e.hk:e.k!=null?String(e.k):String(i)}))})))}
 let cur=null,builtSig='';
 const total=ex=>ex.type==='match'?ex.pairs.length:ex.items.filter(i=>!i.free).length;
@@ -484,7 +486,7 @@ function renderNav(){
  const ps=allPages(),a=p=>`<a href="#${p.id}" class="${p.id===cur.id?'on':''}${p.kind==='l'?' now':''}">${esc(p.title)}</a>`;
  const pp=ps.filter(p=>p.kind==='p'),ss=ps.filter(p=>p.kind==='s'),rr=ps.filter(p=>p.kind==='r'),uu=ps.filter(p=>p.kind==='u');
  const dd=(id,label,list)=>{const inIt=list.find(p=>p.id===cur.id);return `<div class="dd"><button class="ddb${inIt?' on':''}" data-dd="${id}">${label}${inIt?': '+esc(inIt.kind==='s'?inIt.date:inIt.title):''} ▾</button><div class="ddm" id="dd-${id}" hidden>${list.map(p=>`<a href="#${p.id}" class="${p.id===cur.id?'on':''}">${p.kind==='s'?`<b>${esc(p.date)}</b>${esc(p.title)}`:esc(p.title)}</a>`).join('')}</div></div>`};
- $('#nav').innerHTML=CLOSED()?ps.map(a).join(''):ps.filter(p=>p.kind==='l'||p.kind==='h').map(a).join('')+dd('s','Lessons',ss)+(uu.length?dd('u','Units',uu):'')+dd('r','Review',rr)+ps.filter(p=>p.kind==='v'||p.kind==='w').map(a).join('')+(pp.length?dd('t','Teacher',pp):'');
+ $('#nav').innerHTML=CLOSED()?ps.map(a).join(''):ps.filter(p=>p.kind==='l'||p.kind==='h').map(a).join('')+(ss.length?dd('s','Lessons',ss):'')+(uu.length?dd('u','Units',uu):'')+(rr.length?dd('r','Review',rr):'')+ps.filter(p=>p.kind==='v'||p.kind==='w').map(a).join('')+(pp.length?dd('t','Teacher',pp):'');
 }
 const closeDD=()=>document.querySelectorAll('.ddm').forEach(m=>m.hidden=true);
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-dd]');if(b){const m=$('#dd-'+b.dataset.dd),was=m.hidden;closeDD();m.hidden=!was;return}if(e.target.closest('a'))closeDD()});
@@ -949,8 +951,8 @@ $('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
  addEventListener('keydown',e=>{if(e.key==='Escape')setMore(false)});
  $('#themeb').onclick=()=>write({theme:S.theme==='arcade'?null:'arcade'});
  $('#copy').onclick=async()=>{const u=location.origin+location.pathname+'?c='+ROOM;try{await navigator.clipboard.writeText(u);$('#copy').textContent='Copied!'}catch(e){$('#copy').textContent=u}setTimeout(()=>$('#copy').textContent='Student link',2500)};
- const stuAdd=()=>{const n=$('#stn').value.trim();if(!n){$('#stn').focus();return}const given=codeOf($('#stc').value),L=stuList();if(given&&given.length<24){alert('That link is not right: the code must have 24 letters or more.');return}
-  const c=given||newCode();if(L.some(x=>x.c===c)){alert('This student is already in the list.');return}L.push({n,c});stuSave(L);location.href=tLink(c)+'#students'};
+ const stuAdd=async()=>{const n=$('#stn').value.trim();if(!n){$('#stn').focus();return}const given=codeOf($('#stc').value),L=stuList();if(given&&given.length<24){alert('That link is not right: the code must have 24 letters or more.');return}
+  const c=given||newCode();if(L.some(x=>x.c===c)){alert('This student is already in the list.');return}if(!given)try{await fetch(FB_CONFIG.databaseURL+'/rooms/'+c+'.json',{method:'PATCH',body:JSON.stringify({name:n,blank:true})})}catch(err){}L.push({n,c});stuSave(L);location.href=tLink(c)+'#students'};
  $('#page').addEventListener('click',async e=>{if(!cur||cur.id!=='students')return;const t=e.target.closest('button');if(!t)return;const L=stuList();
   if(t.id==='stadd')return stuAdd();
   if(t.id==='stmk'){const k=newCode();ls.set('m-tkey',k);location.href=location.origin+location.pathname+'?'+(ROOM?'c='+ROOM+'&':'')+'t='+k+'&profe=1#students';return}
@@ -1156,7 +1158,7 @@ else{
   const {D,db}=await fbLoad(),roomRef=D.ref(db,'rooms/'+ROOM);
   write=o=>D.update(roomRef,o).catch(err=>setStat('Not saved: '+err.message,false));
   let first=true;
-  D.onValue(roomRef,snap=>{S=snap.val()||{};if(first){first=false;seen=null;lastSpoke=S.speak?S.speak.id:null;stuSync();render()}onState();updStat()},err=>setStat('Cannot connect: '+err.message,false));
+  D.onValue(roomRef,snap=>{S=snap.val()||{};if(first){if(!!S.blank!==BLANK){ls.set('m-blank-'+ROOM,S.blank?'1':'');location.reload();return}first=false;seen=null;lastSpoke=S.speak?S.speak.id:null;stuSync();render()}onState();updStat()},err=>setStat('Cannot connect: '+err.message,false));
   const me=D.ref(db,`rooms/${ROOM}/here/${PROFE?'profe':'student'}`);
   hereRef=o=>D.set(me,o);
   D.onValue(D.ref(db,'.info/connected'),s=>{if(s.val()){D.onDisconnect(me).remove();if(PROFE)D.set(me,true);else{lastHere='';reportHere()}}else setStat('Offline, reconnecting…',false)});
