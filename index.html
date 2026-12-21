@@ -234,6 +234,9 @@ html.locked .fold-b{opacity:.35;cursor:not-allowed}
 section.ex.folded>:not(.exh):not(.topic),section.board.folded>:not(.exh),section.learn.folded>:not(h3){display:none}
 section.folded{padding-bottom:10px;opacity:.85}
 section.learn.folded h3{margin:0}
+.starfix{position:fixed;right:14px;top:12px;z-index:40;background:var(--sun);color:#1d2a2a;font:var(--hw) 1.25em/1 var(--hf);padding:10px 16px;border-radius:999px;border:3px solid var(--ink);box-shadow:0 4px 12px rgba(0,0,0,.18);transition:opacity .25s,transform .25s;pointer-events:none}
+.starfix.off{opacity:0;transform:translateY(-10px)}
+body.profe .starfix{top:62px}
 .tools #stars{background:var(--sun);color:#1d2a2a;font-size:.85em}
 #wall{position:fixed;inset:0;pointer-events:none;z-index:15}
 .wst{position:absolute;width:clamp(50px,calc(var(--sw,120px) - 14px),110px);transform:translate(-50%,-50%) rotate(var(--r,0deg));pointer-events:auto;touch-action:none;cursor:grab;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3))}
@@ -331,6 +334,7 @@ mark.vb{background:linear-gradient(transparent 62%,#ffb703 62%);color:inherit;pa
   <div class="status"><span class="dot" id="dot"></span><span id="stat">Connecting…</span></div>
   <nav id="nav"></nav>
 </div></header>
+<div class="starfix off" id="starfix" aria-live="polite">★ 0</div>
 <div class="pbar" id="pbar" hidden><div class="wrap"><b>PROFE</b><button id="follow">Follow me: OFF</button><button id="lock" class="lock">Block page: OFF</button><button id="top">Top</button><span class="pm"><button id="moreb" aria-expanded="false">More ▾</button><div class="pmore" id="pmore" hidden><button id="followst">Follow Martín: OFF</button><button id="closeb">Class: OPEN</button><a href="#live">Now</a><span class="zgrp"><span class="zl">Zoom</span><button id="zout" aria-label="Zoom out">−</button><button id="zin" aria-label="Zoom in">+</button></span><button id="shopbtn">Shop</button><button id="bonus">+★ Bonus</button><button id="audiob">Audio: Martín only</button><button id="mehide">Hide character</button><button id="themeb">Style: Notebook</button><button id="copy">Student link</button></div></span><span class="st"><span class="dot" id="dot2"></span><span id="stat2"></span></span><div class="bmenu" id="bmenu" hidden></div></div></div>
 <div id="wall"></div>
 <div id="pop" hidden></div>
@@ -465,7 +469,7 @@ function hwPage(){const ex=[];const base=[...genPages(),...PAGES];for(const p in
  c.hk=`${p}~${e}`;c.from=pg.kind==='s'?pg.date:pg.title;ex.push(c)}
  return {id:'homework',title:'Homework',kind:'h',ex}}
 function allPages(){if(CLOSED()){const h=hwPage();return [{...h,ex:h.ex.map(e=>({...e,ei:e.hk}))},{id:'vocab',title:'Vocabulary',kind:'v',ex:[]}]}
- const lv=liveEx(),list=[];if(lv.length||PROFE)list.push({id:'live',title:'Now',kind:'l',ex:lv});if(PROFE)list.push(...(BLANK?[]:[{id:'plan',title:'Year plan',kind:'p',ex:[]}]),{id:'memory',title:'Memory',kind:'p',ex:[]},{id:'students',title:'Students',kind:'p',ex:[]});list.push({id:'vocab',title:'Vocabulary',kind:'v',ex:[]},{id:'board',title:'Board',kind:'w',ex:[]});const hp=hwPage();if(hp.ex.length||PROFE)list.push({...hp,ex:hp.ex.map(e=>({...e,ei:e.hk}))});
+ const lv=liveEx(),list=[];if(lv.length||PROFE||BLANK)list.push({id:'live',title:'Now',kind:'l',ex:lv});if(PROFE)list.push(...(BLANK?[]:[{id:'plan',title:'Year plan',kind:'p',ex:[]}]),{id:'memory',title:'Memory',kind:'p',ex:[]},{id:'students',title:'Students',kind:'p',ex:[]});list.push({id:'vocab',title:'Vocabulary',kind:'v',ex:[]},{id:'board',title:'Board',kind:'w',ex:[]});const hp=hwPage();if(hp.ex.length||PROFE)list.push({...hp,ex:hp.ex.map(e=>({...e,ei:e.hk}))});
  return list.concat([...genPages(),...PAGES].map(p=>({...p,ex:p.ex.map((e,i)=>({...e,ei:p.kind==='h'?e.hk:e.k!=null?String(e.k):String(i)}))})))}
 let cur=null,builtSig='';
 const total=ex=>ex.type==='match'?ex.pairs.length:ex.items.filter(i=>!i.free).length;
@@ -979,7 +983,7 @@ function pop(html,ms=2300){popQ.push([html,ms]);if(!popping)nextPop()}
 function nextPop(){const it=popQ.shift();if(!it){popping=false;$('#pop').hidden=true;return}popping=true;$('#pop').innerHTML=`<div class="pin">${it[0]}</div>`;$('#pop').hidden=false;setTimeout(nextPop,it[1])}
 let seen=null;
 function gameState(){
- const tot=totalStars();$('#stars').textContent='★ '+coins();$('#stars').title=tot+' stars earned in total';
+ const tot=totalStars();$('#stars').textContent='★ '+coins();$('#starfix').textContent='★ '+coins();$('#stars').title=tot+' stars earned in total';
  const flat={},st=S.stars||{};for(const p in st)for(const e in st[p])if(st[p][e])flat[p+'/'+e]=+st[p][e];
  const bon=Object.keys(S.bonus||{});
  if(seen){
@@ -1141,6 +1145,9 @@ function setFollowSt(on){followSt=on;const b=$('#followst');b.classList.toggle('
 if(PROFE){$('#followst').onclick=()=>setFollowSt(!followSt);$('#closeb').onclick=()=>write({closed:S.closed?null:true})}
 if(PROFE){$('#stat2').style.cursor='pointer';$('#stat2').title='Go to where '+SN()+' is';$('#stat2').onclick=()=>goStudent(true)}
 
+/* floating star counter: always visible once the header's stars are scrolled away */
+new IntersectionObserver(es=>{for(const e of es)$('#starfix').classList.toggle('off',e.isIntersecting)}).observe($('#stars'));
+if(PROFE)document.body.classList.add('profe');
 /* ---------- connect ---------- */
 applyName();render();gameState();
 let FBD=null;
