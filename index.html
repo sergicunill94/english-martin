@@ -229,6 +229,7 @@ body.profe .es-h.on{outline-style:solid;outline-color:var(--okb)}
 .exs li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .exs .spk{width:36px;height:36px}
 .fold-b{flex:none;width:40px;height:40px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-size:.8em;line-height:1}
+html.locked .fold-b{opacity:.35;cursor:not-allowed}
 .folded .fold-b{background:var(--sun);border-color:var(--sun);color:#1d2a2a}
 section.ex.folded>:not(.exh):not(.topic),section.board.folded>:not(.exh),section.learn.folded>:not(h3){display:none}
 section.folded{padding-bottom:10px;opacity:.85}
@@ -849,7 +850,7 @@ const norm=s=>String(s).toLowerCase().replace(/[’`]/g,"'").replace(/[.,!?¿¡]
 $('#page').addEventListener('click',e=>{
  const eh=e.target.closest('.es-h');if(eh){if(PROFE){const k=`rev/${cur.id}/${eh.dataset.h}`;write({[k]:getp(k)?null:true})}return}
  const b=e.target.closest('button');if(!b)return;
- if(b.classList.contains('fold-b')){const sec=b.closest('section[data-f]'),k=`fold/${cur.id}/${sec.dataset.f}`,v=getp(k)?null:true,up={[k]:v};
+ if(b.classList.contains('fold-b')){if(!PROFE&&getp('nav/lock'))return;const sec=b.closest('section[data-f]'),k=`fold/${cur.id}/${sec.dataset.f}`,v=getp(k)?null:true,up={[k]:v};
   /* folding the "Let's fix it!" theory also folds (or unfolds) all its "Let's fix it: …" exercises */
   const tt=sec.querySelector('.tt');if(sec.classList.contains('learn')&&tt&&/^let.s fix it/i.test(tt.textContent.trim()))document.querySelectorAll('#page section.ex[data-f]').forEach(e=>{const tp=e.querySelector('.topic');if(tp&&/^let.s fix it/i.test(tp.textContent.trim()))up[`fold/${cur.id}/${e.dataset.f}`]=v});
   write(up);return}
