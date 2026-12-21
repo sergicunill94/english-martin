@@ -105,6 +105,7 @@ main{padding:20px 16px 60px}
 .empty{color:var(--mute)}
 .pbar{position:sticky;top:0;z-index:30;background:#0a4f53;color:#fff;padding:8px 16px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .pbar[hidden]{display:none}
+.pm{position:relative;display:inline-flex}.pbar #moreb.open{background:var(--sun);color:#1d2a2a}.pmore{position:absolute;top:calc(100% + 8px);left:0;z-index:40;background:#0a4f53;border-radius:0 14px 14px 14px;padding:10px;box-shadow:0 10px 26px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:stretch;gap:6px;width:240px}.pmore>button,.pmore>a,.pmore>.zgrp{width:100%;justify-content:flex-start}.pmore .zgrp .zl{flex:1}.pmore[hidden]{display:none}
 .pbar .wrap{display:flex;gap:6px;align-items:center;flex-wrap:wrap;position:relative}
 .pbar b{font-size:.7em;letter-spacing:.06em;color:var(--sun);margin-right:4px}
 .pbar button,.pbar a{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:10px;min-height:38px;padding:0 11px;font-size:.68em;font-weight:600;text-decoration:none;display:inline-flex;align-items:center}
@@ -312,7 +313,7 @@ mark.vb{background:linear-gradient(transparent 62%,#ffb703 62%);color:inherit;pa
   <div class="status"><span class="dot" id="dot"></span><span id="stat">Connecting…</span></div>
   <nav id="nav"></nav>
 </div></header>
-<div class="pbar" id="pbar" hidden><div class="wrap"><b>PROFE</b><button id="follow">Follow me: OFF</button><button id="lock" class="lock">Block page: OFF</button><button id="followst">Follow Martín: OFF</button><button id="closeb">Class: OPEN</button><a href="#live">Now</a><span class="zgrp"><span class="zl">Zoom</span><button id="zout" aria-label="Zoom out">−</button><button id="zin" aria-label="Zoom in">+</button></span><button id="top">Top</button><button id="shopbtn">Shop</button><button id="bonus">+★ Bonus</button><button id="audiob">Audio: Martín only</button><button id="mehide">Hide character</button><button id="copy">Student link</button><span class="st"><span class="dot" id="dot2"></span><span id="stat2"></span></span><div class="bmenu" id="bmenu" hidden></div></div></div>
+<div class="pbar" id="pbar" hidden><div class="wrap"><b>PROFE</b><button id="follow">Follow me: OFF</button><button id="lock" class="lock">Block page: OFF</button><span class="pm"><button id="moreb" aria-expanded="false">More ▾</button><div class="pmore" id="pmore" hidden><button id="followst">Follow Martín: OFF</button><button id="closeb">Class: OPEN</button><a href="#live">Now</a><span class="zgrp"><span class="zl">Zoom</span><button id="zout" aria-label="Zoom out">−</button><button id="zin" aria-label="Zoom in">+</button></span><button id="top">Top</button><button id="shopbtn">Shop</button><button id="bonus">+★ Bonus</button><button id="audiob">Audio: Martín only</button><button id="mehide">Hide character</button><button id="copy">Student link</button></div></span><span class="st"><span class="dot" id="dot2"></span><span id="stat2"></span></span><div class="bmenu" id="bmenu" hidden></div></div></div>
 <div id="wall"></div>
 <div id="pop" hidden></div>
 <div class="lockbar" id="lockbar" hidden>🔒 Sergi has locked the page</div>
@@ -458,9 +459,9 @@ function secHTML(pid,ex,n){const N=total(ex),seed=`${pid}|${ex.ei}|${rndOf(pid,e
 
 function renderNav(){
  const ps=allPages(),a=p=>`<a href="#${p.id}" class="${p.id===cur.id?'on':''}${p.kind==='l'?' now':''}">${esc(p.title)}</a>`;
- const ss=ps.filter(p=>p.kind==='s'),rr=ps.filter(p=>p.kind==='r'),uu=ps.filter(p=>p.kind==='u');
+ const pp=ps.filter(p=>p.kind==='p'),ss=ps.filter(p=>p.kind==='s'),rr=ps.filter(p=>p.kind==='r'),uu=ps.filter(p=>p.kind==='u');
  const dd=(id,label,list)=>{const inIt=list.find(p=>p.id===cur.id);return `<div class="dd"><button class="ddb${inIt?' on':''}" data-dd="${id}">${label}${inIt?': '+esc(inIt.kind==='s'?inIt.date:inIt.title):''} ▾</button><div class="ddm" id="dd-${id}" hidden>${list.map(p=>`<a href="#${p.id}" class="${p.id===cur.id?'on':''}">${p.kind==='s'?`<b>${esc(p.date)}</b>${esc(p.title)}`:esc(p.title)}</a>`).join('')}</div></div>`};
- $('#nav').innerHTML=CLOSED()?ps.map(a).join(''):ps.filter(p=>p.kind==='l'||p.kind==='h').map(a).join('')+dd('s','Lessons',ss)+(uu.length?dd('u','Units',uu):'')+dd('r','Review',rr)+ps.filter(p=>p.kind==='v'||p.kind==='p').map(a).join('');
+ $('#nav').innerHTML=CLOSED()?ps.map(a).join(''):ps.filter(p=>p.kind==='l'||p.kind==='h').map(a).join('')+dd('s','Lessons',ss)+(uu.length?dd('u','Units',uu):'')+dd('r','Review',rr)+ps.filter(p=>p.kind==='v').map(a).join('')+(pp.length?dd('t','Teacher',pp):'');
 }
 const closeDD=()=>document.querySelectorAll('.ddm').forEach(m=>m.hidden=true);
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-dd]');if(b){const m=$('#dd-'+b.dataset.dd),was=m.hidden;closeDD();m.hidden=!was;return}if(e.target.closest('a'))closeDD()});
@@ -839,6 +840,11 @@ if(PROFE){
  $('#mehide').onclick=()=>write({'avatar/hidden':(S.avatar&&S.avatar.hidden)?null:true});
 $('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
  $('#follow').onclick=()=>(followSt&&setFollowSt(false),write(cur.kind==='p'?{'nav/follow':!getp('nav/follow')}:{'nav/follow':!getp('nav/follow'),'nav/page':cur.id,'nav/scroll':scrollAnchor()}));
+ const setMore=o=>{const m=$('#pmore');m.hidden=!o;m.style.left='';if(o){const r=m.getBoundingClientRect(),over=r.right-(innerWidth-8);if(over>0)m.style.left=(-over)+'px'}$('#moreb').classList.toggle('open',o);$('#moreb').setAttribute('aria-expanded',o)};
+ $('#moreb').onclick=e=>{e.stopPropagation();setMore($('#pmore').hidden)};
+ $('#pmore').addEventListener('click',e=>{const b=e.target.closest('button,a');if(b&&!b.closest('.zgrp')&&b.id!=='copy')setMore(false)});
+ document.addEventListener('click',e=>{if(!e.target.closest('.pm'))setMore(false)});
+ addEventListener('keydown',e=>{if(e.key==='Escape')setMore(false)});
  $('#copy').onclick=async()=>{const u=location.origin+location.pathname+'?c='+ROOM;try{await navigator.clipboard.writeText(u);$('#copy').textContent='Copied!'}catch(e){$('#copy').textContent=u}setTimeout(()=>$('#copy').textContent='Student link',2500)};
  const stuAdd=()=>{const n=$('#stn').value.trim();if(!n){$('#stn').focus();return}const given=codeOf($('#stc').value),L=stuList();if(given&&given.length<24){alert('That link is not right: the code must have 24 letters or more.');return}
   const c=given||newCode();if(L.some(x=>x.c===c)){alert('This student is already in the list.');return}L.push({n,c});stuSave(L);location.href=location.pathname+'?c='+c+'&profe=1#students'};
