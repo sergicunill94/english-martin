@@ -105,6 +105,7 @@ main{padding:20px 16px 60px}
 .empty{color:var(--mute)}
 .pbar{position:sticky;top:0;z-index:30;background:var(--head2);color:#fff;padding:8px 16px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .pbar[hidden]{display:none}
+.comicimg{display:block;width:100%;height:auto;border-radius:12px;border:3px solid #22304a;margin:4px 0}
 .comic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:4px 0}@media (max-width:560px){.comic{grid-template-columns:1fr}}
 .cp{position:relative;aspect-ratio:4/3;border:3px solid #22304a;border-radius:10px;overflow:hidden;background:var(--cbg,#cde7ff)}
 .cp .fl{position:absolute;left:0;right:0;bottom:0;height:22%;background:var(--cfl,#a7d58a);border-top:3px solid rgba(0,0,0,.12)}
@@ -339,7 +340,7 @@ mark.vb{background:linear-gradient(transparent 62%,#ffb703 62%);color:inherit;pa
 
 <main><div class="wrap" id="page"><p class="empty">Loading…</p></div></main>
 
-<script src="data.js?v=1797864389"></script>
+<script src="data.js?v=1797865160"></script>
 <script src="units.js?v=1797282351"></script>
 <script src="rides.js?v=1797257669"></script>
 <script src="avatar.js?v=1797864389"></script>
@@ -515,7 +516,7 @@ const CAST={
  goat:{wear:{base:'goat',top:'tee-red',legs:'jeans'}},zombie:{wear:{base:'zombie',top:'tee-red',legs:'camo'}},unicorn:{wear:{base:'unicorn',top:'rainbow',legs:'jeans'}}};
 function comicChar(c){if(!window.AVATAR)return '';const [who,x,fx,extra]=c;let wear,skin=0,size=1;if(who==='me'){const a=avState();wear=Object.assign({},a.wear);delete wear.ride;skin=a.skin}else{const cc=CAST[who]||{wear:{base:who}};wear=Object.assign({},cc.wear);skin=cc.skin||0;size=cc.size||1}if(extra)Object.assign(wear,extra);
  return `<div class="ch${fx?' fx':''}" style="left:${x}%;width:${31*size}%">${AVATAR.draw(wear,skin)}</div>`}
-function comicHTML(b){return `<div class="comic">${b.panels.map((p,i)=>{const cast=p.cast||[];
+function comicHTML(b){if(b.image)return `<img class="comicimg" src="${esc(b.image)}" alt="${esc(b.title)}" loading="lazy">`;return `<div class="comic">${b.panels.map((p,i)=>{const cast=p.cast||[];
  const side=k=>{if(typeof k==='string')return k;const x=(cast[k]||[])[1];return x==null?'c':x<42?'l':x>58?'r':'c'};
  return `<div class="cp" style="--cbg:${p.bg||'#cde7ff'};--cfl:${p.fl||'#a7d58a'}"><div class="fl"></div>${(p.props||[]).map(([im,x,y,sz])=>`<img class="pr" src="${/^[0-9A-F-]+$/.test(im)?IMGBASE+im+'.svg':esc(im)}" alt="" style="left:${x}%;top:${y}%;width:${sz||14}%">`).join('')}${cast.map(comicChar).join('')}
  <div class="bs">${p.cap?`<div class="cap">${md(p.cap)}</div>`:''}${(p.say||[]).map(([k,t,th])=>`<div class="bb ${side(k)}${th?' th':''}" data-k="${typeof k==='number'?k:''}">${md(t)}</div>`).join('')}</div><svg class="tails"></svg><span class="num">${i+1}</span></div>`}).join('')}</div>`}

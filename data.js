@@ -116,6 +116,7 @@ window.SESSIONS = [
       examples: [ "What would you like for Christmas? — **I'd like** a new bike!" ]
     },
     { at: 13, comic: true, title: "Comic: Have you got a games console?", img: "1F4AC",
+      image: "img/comic-mythings-1.webp",
       panels: [
         { bg: "#cde7ff", fl: "#a7d58a", props: [["1F6B2", 10, 74, 20]], cast: [["me", 34], ["leo", 72]],
           say: [[1, "Hi! Have you got a bike?"], [0, "Yes, I have! Look!"]] },
