@@ -113,8 +113,8 @@ main{padding:20px 16px 60px}
 .cp .bs{position:absolute;top:8px;left:8px;right:8px;display:flex;flex-direction:column;gap:10px;z-index:2}
 .cp .bb{background:#fff;color:#1d2a2a;border:2.5px solid #22304a;border-radius:18px;padding:4px 12px;font-size:.85em;line-height:1.35;max-width:80%;position:relative;font-weight:600}
 .cp .bb.l{align-self:flex-start}.cp .bb.r{align-self:flex-end}.cp .bb.c{align-self:center}
-.cp .bb::after{content:"";position:absolute;bottom:-9px;width:14px;height:14px;background:#fff;border-right:2.5px solid #22304a;border-bottom:2.5px solid #22304a;transform:rotate(45deg)}.cp .bb.l::after{left:26px}.cp .bb.r::after{right:26px}.cp .bb.c::after{left:calc(50% - 7px)}
-.cp .bb.th{border-style:dashed;border-radius:24px}.cp .bb.th::after{display:none}
+.cp svg.tails{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+.cp .bb.th{border-radius:24px}
 .cp .cap{align-self:flex-start;background:#ffd25a;color:#22304a;border:2.5px solid #22304a;border-radius:4px;padding:1px 10px;font-size:.7em;font-weight:700}
 .cp .num{position:absolute;right:6px;bottom:4px;font:700 .6em Lexend,sans-serif;color:rgba(0,0,0,.45);z-index:2}
 html.arcade{color-scheme:dark;--bg:#16133a;--card:#241f57;--ink:#f4f2ff;--mute:#bdb7ea;--teal:#b6f23c;--head:#0e0c28;--head2:#0b0a20;--btn:#7b5cff;--coral:#ff5fa2;--sun:#b6f23c;--ok:#2f4a12;--okb:#b6f23c;--no:#5a1f3d;--nob:#ff5fa2;--line:#3a3380;--hf:'Lilita One',Lexend,sans-serif;--hw:400}
@@ -339,10 +339,10 @@ mark.vb{background:linear-gradient(transparent 62%,#ffb703 62%);color:inherit;pa
 
 <main><div class="wrap" id="page"><p class="empty">Loading…</p></div></main>
 
-<script src="data.js?v=1797863788"></script>
+<script src="data.js?v=1797864389"></script>
 <script src="units.js?v=1797282351"></script>
 <script src="rides.js?v=1797257669"></script>
-<script src="avatar.js?v=1797257560"></script>
+<script src="avatar.js?v=1797864389"></script>
 <script src="stickers.js?v=1797254919"></script>
 <script src="review-theory.js?v=1797254919"></script>
 <script src="plan.js?v=1797274406"></script>
@@ -497,13 +497,34 @@ const cardsHTML=(cs,hide)=>`<div class="cards">${cs.map(c=>`<div class="card">${
 const FB=()=>'<button class="fold-b" aria-label="Fold or unfold">▾</button>';
 const TC=['#ff6b57','#3a86ff','#8338ec','#06a77d','#fb5607','#ff006e'];
 /* ---------- comic strips: theory blocks with comic:true and panels [{bg, fl, cap, props:[[img,x,y,size]], cast:[[who,x,flip?]], say:[[castIndex,text,'th'?]]}] ---------- */
-const CAST={robot:{base:'robot',top:'hoodie-blue',legs:'joggers'},cat:{base:'cat',top:'stripes',legs:'shorts',hat:'beanie'},frog:{base:'frog',top:'football',legs:'shorts',hat:'cap'},goat:{base:'goat',top:'tee-red',legs:'jeans',hat:'cowboy'},zombie:{base:'zombie',top:'tee-red',legs:'camo'},unicorn:{base:'unicorn',top:'rainbow',legs:'jeans'}};
-function comicChar(c){if(!window.AVATAR)return '';const [who,x,fx,extra]=c;let wear,skin=0;if(who==='me'){const a=avState();wear=Object.assign({},a.wear);delete wear.ride;skin=a.skin}else wear=Object.assign({},CAST[who]||{base:who});if(extra)Object.assign(wear,extra);
- return `<div class="ch${fx?' fx':''}" style="left:${x}%">${AVATAR.draw(wear,skin)}</div>`}
+const CAST={
+ leo:{wear:{base:'boy',hair:'curly',hc:'#1d1d1d',topc:'#2a9d8f',legs:'jeans'},skin:2},
+ sam:{wear:{base:'boy',hair:'short',hc:'#e0b04a',top:'stripes',legs:'shorts'},skin:0},
+ mia:{wear:{base:'girl',hair:'pony',hc:'#c0392b',soft:1,topc:'#8e44ad',skirt:'#f4a261'},skin:0},
+ zoe:{wear:{base:'girl',hair:'long',hc:'#1d1d1d',soft:1,topc:'#ffd25a',legc:'#2b4c7e'},skin:3},
+ mum:{wear:{base:'woman',hair:'bun',hc:'#6b3e26',soft:1,topc:'#2a9d8f',skirt:'#22304a'},skin:1,size:1.16},
+ dad:{wear:{base:'man',hair:'short',hc:'#3b2416',beard:1,topc:'#457b9d',legc:'#3d3d3d'},skin:1,size:1.2},
+ gran:{wear:{base:'woman',hair:'bun',hc:'#d9d9d9',soft:1,topc:'#e76f51',skirt:'#6d597a'},skin:0,size:1.08},
+ robot:{wear:{base:'robot',top:'hoodie-blue',legs:'joggers'}},cat:{wear:{base:'cat',top:'stripes',legs:'shorts',hat:'beanie'}},frog:{wear:{base:'frog',top:'football',legs:'shorts',hat:'cap'}},
+ goat:{wear:{base:'goat',top:'tee-red',legs:'jeans'}},zombie:{wear:{base:'zombie',top:'tee-red',legs:'camo'}},unicorn:{wear:{base:'unicorn',top:'rainbow',legs:'jeans'}}};
+function comicChar(c){if(!window.AVATAR)return '';const [who,x,fx,extra]=c;let wear,skin=0,size=1;if(who==='me'){const a=avState();wear=Object.assign({},a.wear);delete wear.ride;skin=a.skin}else{const cc=CAST[who]||{wear:{base:who}};wear=Object.assign({},cc.wear);skin=cc.skin||0;size=cc.size||1}if(extra)Object.assign(wear,extra);
+ return `<div class="ch${fx?' fx':''}" style="left:${x}%;width:${31*size}%">${AVATAR.draw(wear,skin)}</div>`}
 function comicHTML(b){return `<div class="comic">${b.panels.map((p,i)=>{const cast=p.cast||[];
  const side=k=>{if(typeof k==='string')return k;const x=(cast[k]||[])[1];return x==null?'c':x<42?'l':x>58?'r':'c'};
  return `<div class="cp" style="--cbg:${p.bg||'#cde7ff'};--cfl:${p.fl||'#a7d58a'}"><div class="fl"></div>${(p.props||[]).map(([im,x,y,sz])=>`<img class="pr" src="${/^[0-9A-F-]+$/.test(im)?IMGBASE+im+'.svg':esc(im)}" alt="" style="left:${x}%;top:${y}%;width:${sz||14}%">`).join('')}${cast.map(comicChar).join('')}
- <div class="bs">${p.cap?`<div class="cap">${md(p.cap)}</div>`:''}${(p.say||[]).map(([k,t,th])=>`<div class="bb ${side(k)}${th?' th':''}">${md(t)}</div>`).join('')}</div><span class="num">${i+1}</span></div>`}).join('')}</div>`}
+ <div class="bs">${p.cap?`<div class="cap">${md(p.cap)}</div>`:''}${(p.say||[]).map(([k,t,th])=>`<div class="bb ${side(k)}${th?' th':''}" data-k="${typeof k==='number'?k:''}">${md(t)}</div>`).join('')}</div><svg class="tails"></svg><span class="num">${i+1}</span></div>`}).join('')}</div>`}
+/* bubble tails: from the bubble to just before the speaker's mouth (mouth ≈ 50% across, 51% down the character) */
+function comicTails(){document.querySelectorAll('.cp').forEach(cp=>{const svg=cp.querySelector('svg.tails');if(!svg)return;const R=cp.getBoundingClientRect();if(!R.width)return;svg.setAttribute('viewBox',`0 0 ${R.width} ${R.height}`);
+ const chs=[...cp.querySelectorAll(':scope>.ch')];let out='';
+ cp.querySelectorAll('.bb').forEach(b=>{const br=b.getBoundingClientRect(),k=b.dataset.k,ch=k!==''?chs[+k]:null;let mx,my;
+  if(ch){const r=ch.getBoundingClientRect(),cx=r.left+r.width*.5-R.left,bc=(br.left+br.right)/2-R.left;let sd=Math.sign(bc-cx);if(Math.abs(bc-cx)<r.width*.15||!sd)sd=Math.sign(R.width/2-cx)||1;
+   /* just beside the mouth, on the bubble's side */mx=cx+sd*r.width*.25;my=r.top+r.height*.5-R.top}else{mx=(b.classList.contains('l')?br.left+40:br.right-40)-R.left;my=br.bottom-R.top+40}
+  const bx=Math.min(Math.max(mx,br.left-R.left+22),br.right-R.left-22),by=br.bottom-R.top-4,tx=mx,ty=my;
+  if(b.classList.contains('th')){for(let i=1;i<=3;i++){const f=.3+i*.18;out+=`<circle cx="${bx+(tx-bx)*f}" cy="${by+(ty-by)*f}" r="${7-i*1.6}" fill="#fff" stroke="#22304a" stroke-width="2.5"/>`}return}
+  out+=`<path d="M${bx-9} ${by} L${tx} ${ty} L${bx+9} ${by} Z" fill="#fff" stroke="#22304a" stroke-width="2.5" stroke-linejoin="round"/>`});
+ svg.innerHTML=out})}
+let tailsRO=null;function comicObserve(){if(!document.querySelector('.cp'))return;if(!tailsRO&&window.ResizeObserver)tailsRO=new ResizeObserver(()=>comicTails());document.querySelectorAll('.cp:not([data-o])').forEach(cp=>{cp.dataset.o=1;tailsRO&&tailsRO.observe(cp)});comicTails()}
+if(document.fonts)document.fonts.ready.then(()=>comicTails());
 function theoryHTML(th){return (th||[]).map(b=>{const ti=(cur.theory||[]).indexOf(b);return `<section class="learn" data-f="t${ti}" style="--tc:${TC[ti%TC.length]}"><h3>${img(b.img)}<span class="tt">${esc(b.title)}</span>${PROFE?'<span class="seen">Not seen</span>':''}${b.listen?'':b.text?spk(b.text.map(t=>t.p).join(' ')):b.say?spk(b.say):''}${FB()}</h3>
  ${b.listen?`<div class="listen">${spk(b.text.map(t=>t.p).join(' '))}<span><b>Listen.</b> ${PROFE?'Press to play it on '+SN()+'’s computer.':'Press the button. You can listen again.'}</span></div>${PROFE?`<details class="script"><summary>Audio script (only you see this)</summary>${b.text.map(t=>`<p>${md(t.p)}</p>`).join('')}</details>`:''}`:''}
  ${b.text&&!b.listen?`<div class="read">${b.text.map(t=>`<div class="rp">${img(t.img)}<p>${md(t.p)}</p></div>`).join('')}</div>`:''}
@@ -716,7 +737,7 @@ function exOf(sec){return cur.ex.find(e=>e.ei===sec.dataset.e)}
 const base=sec=>`ans/${cur.id}/${sec.dataset.e}`;
 
 /* ---------- paint state onto the page ---------- */
-function apply(){
+function apply(){comicObserve();
  document.querySelectorAll('#page section.ex[data-e]').forEach(sec=>{
   const ex=exOf(sec);if(!ex)return;
   if(+sec.dataset.r!==rndOf(cur.id,ex.ei)){const n=sec.querySelector('h3').textContent.split('.')[0];const t=document.createElement('div');t.innerHTML=secHTML(cur.id,ex,n);const ns=t.firstElementChild;sec.replaceWith(ns);sec=ns}
@@ -819,7 +840,10 @@ const norm=s=>String(s).toLowerCase().replace(/[’`]/g,"'").replace(/[.,!?¿¡]
 $('#page').addEventListener('click',e=>{
  const eh=e.target.closest('.es-h');if(eh){if(PROFE){const k=`rev/${cur.id}/${eh.dataset.h}`;write({[k]:getp(k)?null:true})}return}
  const b=e.target.closest('button');if(!b)return;
- if(b.classList.contains('fold-b')){const sec=b.closest('section[data-f]'),k=`fold/${cur.id}/${sec.dataset.f}`;write({[k]:getp(k)?null:true});return}
+ if(b.classList.contains('fold-b')){const sec=b.closest('section[data-f]'),k=`fold/${cur.id}/${sec.dataset.f}`,v=getp(k)?null:true,up={[k]:v};
+  /* folding the "Let's fix it!" theory also folds (or unfolds) all its "Let's fix it: …" exercises */
+  const tt=sec.querySelector('.tt');if(sec.classList.contains('learn')&&tt&&/^let.s fix it/i.test(tt.textContent.trim()))document.querySelectorAll('#page section.ex[data-f]').forEach(e=>{const tp=e.querySelector('.topic');if(tp&&/^let.s fix it/i.test(tp.textContent.trim()))up[`fold/${cur.id}/${e.dataset.f}`]=v});
+  write(up);return}
  if(b.classList.contains('spk')&&!PROFE){const st=aud,c=speechText(b.dataset.say);if(st&&st.t===c){st.st==='play'?pauseAud():resumeAud()}else say(b.dataset.say);return}
  if(b.classList.contains('spk')){const st=spkState(),c=speechText(b.dataset.say);if(st&&st.t===c){const act=st.st==='play'?'pause':'resume';if(aud)act==='pause'?pauseAud():resumeAud();write({speak:{t:b.dataset.say,act,id:Date.now().toString(36)+Math.random().toString(36).slice(2,6)}});return}
   write({speak:{t:b.dataset.say,id:Date.now().toString(36)+Math.random().toString(36).slice(2,6)}});return}

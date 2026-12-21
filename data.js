@@ -117,22 +117,22 @@ window.SESSIONS = [
     },
     { at: 13, comic: true, title: "Comic: Have you got a games console?", img: "1F4AC",
       panels: [
-        { bg: "#cde7ff", fl: "#a7d58a", props: [["1F6B2", 10, 74, 20]], cast: [["me", 34], ["robot", 72]],
+        { bg: "#cde7ff", fl: "#a7d58a", props: [["1F6B2", 10, 74, 20]], cast: [["me", 34], ["leo", 72]],
           say: [[1, "Hi! Have you got a bike?"], [0, "Yes, I have! Look!"]] },
-        { bg: "#ffe7c2", fl: "#d9b48a", cast: [["me", 28], ["robot", 72]],
+        { bg: "#ffe7c2", fl: "#d9b48a", cast: [["me", 28], ["leo", 72]],
           say: [[1, "Have you got a games console?"], [0, "No, I haven't. 😢"]] },
-        { bg: "#ffe7c2", fl: "#d9b48a", props: [["1F3AE", 50, 64, 16]], cast: [["me", 26], ["robot", 74]],
+        { bg: "#ffe7c2", fl: "#d9b48a", props: [["1F3AE", 50, 64, 16]], cast: [["me", 26], ["leo", 74]],
           say: [[1, "I've got a games console. And I've got two games!"], [0, "Cool! Can I play?"]] },
-        { bg: "#ffe7c2", fl: "#d9b48a", cap: "Two hours later…", props: [["1F3C6", 50, 60, 14]], cast: [["me", 26], ["robot", 74]],
-          say: [[0, "I won! I won again!"], [1, "Robots haven't got good fingers…", "th"]] }
+        { bg: "#ffe7c2", fl: "#d9b48a", cap: "Two hours later…", props: [["1F3C6", 50, 60, 14]], cast: [["me", 26], ["leo", 74]],
+          say: [[0, "I won! I won again!"], [1, "Hmm… I haven't got a good game!", "th"]] }
       ] },
     { at: 16, comic: true, title: "Comic: I'd like a pet!", img: "1F98E",
       panels: [
-        { bg: "#cde7ff", fl: "#a7d58a", props: [["1F4E6", 50, 70, 16]], cast: [["cat", 26], ["me", 74]],
+        { bg: "#cde7ff", fl: "#a7d58a", props: [["1F4E6", 50, 70, 16]], cast: [["mia", 26], ["me", 74]],
           say: [[0, "Look! I've got a new pet!"], [1, "What is it? A dog?"]] },
-        { bg: "#cde7ff", fl: "#a7d58a", props: [["1F98E", 50, 66, 24]], cast: [["cat", 22], ["me", 78]],
+        { bg: "#cde7ff", fl: "#a7d58a", props: [["1F98E", 50, 66, 24]], cast: [["mia", 22], ["me", 78]],
           say: [[0, "No! It's a lizard. Its name is Zip."], [1, "Wow! I'd like a lizard too!"]] },
-        { bg: "#ffe7c2", fl: "#d9b48a", cap: "At home", cast: [["me", 28], ["goat", 72]],
+        { bg: "#ffe7c2", fl: "#d9b48a", cap: "At home", cast: [["me", 28], ["mum", 72]],
           say: [[0, "Mum, can I have a lizard, please?"], [1, "No! You've got a dog!"]] },
         { bg: "#ffe7c2", fl: "#d9b48a", props: [["1F415", 70, 70, 26], ["2764", 70, 44, 8]], cast: [["me", 28]],
           say: [[0, "Sorry, Rex! I like you. You're the best dog!"], ["r", "Woof!"]] }

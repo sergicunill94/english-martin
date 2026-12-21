@@ -102,15 +102,24 @@
     if (base === "robot") return `<path d="M80 16 L80 2" stroke-width="4"/><circle cx="80" cy="0" r="6" fill="#ff006e"/><rect x="40" y="16" width="80" height="78" rx="18" fill="${skin}"/><rect x="40" y="16" width="80" height="78" rx="18" fill="url(#shade)" stroke="none"/><rect x="30" y="44" width="10" height="24" rx="4" fill="#8a94a6"/><rect x="120" y="44" width="10" height="24" rx="4" fill="#8a94a6"/><rect x="50" y="40" width="60" height="30" rx="10" fill="#1d1b2e"/><rect x="58" y="48" width="14" height="14" rx="4" fill="#00f5d4" stroke="none" style="filter:drop-shadow(0 0 4px #00f5d4)"/><rect x="88" y="48" width="14" height="14" rx="4" fill="#00f5d4" stroke="none" style="filter:drop-shadow(0 0 4px #00f5d4)"/><rect x="60" y="78" width="40" height="8" rx="3" fill="#fff"/><path d="M68 78 L68 86 M76 78 L76 86 M84 78 L84 86 M92 78 L92 86" stroke-width="2"/><circle cx="50" cy="26" r="2.5" fill="${OL}" stroke="none"/><circle cx="110" cy="26" r="2.5" fill="${OL}" stroke="none"/>`;
     if (base === "unicorn") return `<path d="M72 22 L80 -22 L88 22 Z" fill="url(#gold)"/><path d="M75 8 L85 4 M74 14 L86 10" stroke-width="2"/><path d="M48 30 L44 6 L62 22 Z" fill="${skin}"/><path d="M112 30 L116 6 L98 22 Z" fill="${skin}"/><circle cx="80" cy="56" r="40" fill="${skin}"/>${SHINE}<path d="M96 18 C120 20 128 44 122 68 C116 56 112 48 104 44 C112 60 110 74 104 82 C100 64 96 54 88 48 Z" fill="url(#rainbow)"/><path d="M60 20 C68 14 84 12 96 18 C88 24 76 26 60 20 Z" fill="#ff8fa3"/>${EYES(2, 2)}<path d="M58 50 l-6 -4 M60 48 l-3 -6 M100 48 l3 -6 M102 50 l6 -4" stroke-width="2.5"/><path d="M68 78 C74 86 88 86 94 78" fill="none" stroke-width="3.5"/><ellipse cx="54" cy="72" rx="7" ry="4" fill="#ff8fa3" opacity=".6" stroke="none"/><ellipse cx="106" cy="72" rx="7" ry="4" fill="#ff8fa3" opacity=".6" stroke="none"/>`;
     let h = '';
+    const hc = w.hc || "#3b2416";
+    if (!w.hat && w.hair === "long") h += `<path d="M38 56 C36 18 124 18 122 56 L124 108 C108 118 52 118 36 108 Z" fill="${hc}"/>`;
+    if (!w.hat && w.hair === "pony") h += `<path d="M108 30 C138 22 148 60 128 92 C126 72 120 58 106 50 Z" fill="${hc}"/>`;
+    if (!w.hat && w.hair === "bun") h += `<circle cx="80" cy="10" r="17" fill="${hc}"/>`;
     h += `<circle cx="80" cy="56" r="40" fill="${skin}"/><path d="M48 76 C60 98 100 98 112 76 C104 90 56 90 48 76 Z" fill="#000" opacity=".1" stroke="none"/><ellipse cx="64" cy="36" rx="10" ry="6" fill="#fff" opacity=".35" stroke="none"/>`;
-    // spiky hair unless a hat covers it
-    if (!w.hat) h += `<path d="M40 52 C36 30 48 14 62 12 L60 2 L74 10 L80 -2 L88 10 L102 4 L98 16 C114 22 122 38 120 54 C112 40 102 34 90 32 L84 40 L78 30 L68 38 L64 30 C54 34 46 42 40 52 Z" fill="#3b2416"/>`;
+    // hair: comic styles, or spiky hair unless a hat covers it
+    if (!w.hat && (w.hair === "long" || w.hair === "pony")) h += `<path d="M40 54 C36 28 56 12 80 12 C104 12 124 28 120 54 C110 40 98 32 84 34 C72 36 56 42 40 54 Z" fill="${hc}"/>`;
+    else if (!w.hat && w.hair === "bun") h += `<path d="M40 50 C40 26 58 16 80 16 C102 16 120 26 120 50 C106 34 92 30 80 30 C68 30 54 34 40 50 Z" fill="${hc}"/>`;
+    else if (!w.hat && w.hair === "short") h += `<path d="M40 48 C40 24 58 13 80 13 C102 13 120 24 120 48 C114 38 104 31 80 31 C56 31 46 38 40 48 Z" fill="${hc}"/>`;
+    else if (!w.hat && w.hair === "curly") h += [[44,40,12],[52,26,13],[66,17,13],[80,14,13],[94,17,13],[108,26,13],[116,40,12]].map(([x,y,r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${hc}"/>`).join('');
+    else if (!w.hat) h += `<path d="M40 52 C36 30 48 14 62 12 L60 2 L74 10 L80 -2 L88 10 L102 4 L98 16 C114 22 122 38 120 54 C112 40 102 34 90 32 L84 40 L78 30 L68 38 L64 30 C54 34 46 42 40 52 Z" fill="#3b2416"/>`;
     else h += `<path d="M41 50 C42 38 50 30 58 28 L102 28 C112 32 118 40 119 50 C110 42 96 38 80 38 C64 38 50 42 41 50 Z" fill="#3b2416"/>`;
     // face: confident eyebrows, big eyes, grin
-    h += `<path d="M56 46 L72 50" stroke-width="5"/><path d="M104 44 L88 50" stroke-width="5"/>`;
+    h += w.soft ? `<path d="M57 46 Q66 41 74 46" fill="none" stroke-width="4"/><path d="M86 46 Q94 41 103 46" fill="none" stroke-width="4"/>` : `<path d="M56 46 L72 50" stroke-width="5"/><path d="M104 44 L88 50" stroke-width="5"/>`;
     h += `<ellipse cx="66" cy="60" rx="8" ry="10" fill="#fff" stroke-width="3"/><ellipse cx="94" cy="60" rx="8" ry="10" fill="#fff" stroke-width="3"/>`;
     h += `<circle cx="69" cy="62" r="4.5" fill="${OL}" stroke="none"/><circle cx="97" cy="62" r="4.5" fill="${OL}" stroke="none"/><circle cx="70.5" cy="60" r="1.6" fill="#fff" stroke="none"/><circle cx="98.5" cy="60" r="1.6" fill="#fff" stroke="none"/>`;
     h += `<path d="M66 78 C74 88 92 88 98 76 C90 80 76 81 66 78 Z" fill="#fff" stroke-width="3"/><ellipse cx="54" cy="74" rx="6" ry="3.5" fill="#ff6b6b" opacity=".35" stroke="none"/><ellipse cx="106" cy="74" rx="6" ry="3.5" fill="#ff6b6b" opacity=".35" stroke="none"/>`;
+    if (w.beard) h += `<path d="M64 73 C70 66 90 66 96 73 C90 70 70 70 64 73 Z" fill="${hc}" stroke-width="2.5"/>`;
     return h;
   }
   // side view of the boy's head, facing left (used when riding something seen from the side)
@@ -129,8 +138,8 @@
     const rd = w.ride && window.RIDES && window.RIDES[w.ride] ? window.RIDES[w.ride]() : null;
     const side = !!(rd && rd.side), straddle = rd && rd.legs && !rd.stand && !side, standing = !rd || rd.stand;
     const skin = { frog: '#7ed957', cat: '#f4a259', goat: '#efe9e1', zombie: '#9cc59a', robot: '#b8c0cc', unicorn: '#ffffff' }[base] || SKINS[skinIdx || 0] || SKINS[0];
-    const top = topFill[w.top] || topFill["tee-red"];
-    const legs = legFill[w.legs] || legFill.jeans;
+    const top = w.topc || topFill[w.top] || topFill["tee-red"];
+    const legs = w.legc || legFill[w.legs] || legFill.jeans;
     const shoe = shoeFill[w.shoes] || shoeFill.white;
     let s = `<svg${side ? ' class="prof"' : ''} viewBox="${w.ride ? "-62 -60 310 310" : "-6 -52 172 258"}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
 <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3a3"/><stop offset=".5" stop-color="#f5b700"/><stop offset="1" stop-color="#b8860b"/></linearGradient>
@@ -158,9 +167,10 @@
     }
     if (standing) {
     // legs (short, wide stance)
-    const shortLeg = w.legs === "shorts";
+    const shortLeg = w.legs === "shorts" || !!w.skirt;
     s += `<path d="M60 138 L58 176 L76 176 L78 140 Z" fill="${shortLeg ? skin : legs}"/><path d="M82 140 L84 176 L102 176 L100 138 Z" fill="${shortLeg ? skin : legs}"/>`;
     if (shortLeg) s += `<path d="M58 136 L57 156 L79 156 L79 138 Z" fill="${legs}"/><path d="M81 138 L81 156 L103 156 L102 136 Z" fill="${legs}"/>`;
+    if (w.skirt) s += `<path d="M56 132 L104 132 L114 164 C96 170 64 170 46 164 Z" fill="${w.skirt}"/>`;
     // chunky shoes
     s += `<path d="M52 186 C52 172 62 170 70 172 C78 173 82 178 82 186 Z" fill="${shoe}"/><path d="M78 186 C78 178 82 173 90 172 C98 170 108 172 108 186 Z" fill="${shoe}"/>`;
     s += `<path d="M53 184 L81 184 M79 184 L107 184" stroke-width="2.5"/>`;
