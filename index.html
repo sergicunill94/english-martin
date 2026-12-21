@@ -106,7 +106,7 @@ main{padding:20px 16px 60px}
 .pbar{position:sticky;top:0;z-index:30;background:#0a4f53;color:#fff;padding:8px 16px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .pbar[hidden]{display:none}
 .wbbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 12px}.wbbar .sw{width:44px;height:44px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 2px var(--line);padding:0}.wbbar .sw.on{box-shadow:0 0 0 4px var(--ink)}.wbbar .tb{min-height:44px;padding:4px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}.wbbar .tb.on{background:var(--ink);color:#fff;border-color:var(--ink)}.wbbar .wsep{width:10px}
-.wb{position:relative;background:#fff;border:3px solid var(--line);border-radius:18px;overflow:hidden;aspect-ratio:16/10;width:100%}.wb canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.wb{position:relative;background:#fff;border:3px solid var(--line);border-radius:18px;overflow:hidden;aspect-ratio:16/10;width:100%}.wb canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}.wb.txt canvas{cursor:text}.wbin{position:absolute;z-index:2;border:0;outline:2px dashed var(--line);background:transparent;font-family:Lexend,sans-serif;padding:0;margin:0;line-height:1.2;min-width:2ch}
 .pm{position:relative;display:inline-flex}.pbar #moreb.open{background:var(--sun);color:#1d2a2a}.pmore{position:absolute;top:calc(100% + 8px);left:0;z-index:40;background:#0a4f53;border-radius:0 14px 14px 14px;padding:10px;box-shadow:0 10px 26px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:stretch;gap:6px;width:240px}.pmore>button,.pmore>a,.pmore>.zgrp{width:100%;justify-content:flex-start}.pmore .zgrp .zl{flex:1}.pmore[hidden]{display:none}
 .pbar .wrap{display:flex;gap:6px;align-items:center;flex-wrap:wrap;position:relative}
 .pbar b{font-size:.7em;letter-spacing:.06em;color:var(--sun);margin-right:4px}
@@ -581,34 +581,47 @@ function watchSeen(){if(seenObs)seenObs.disconnect();if(PROFE||!window.Intersect
 const sameDay=t=>{if(!t)return false;const a=new Date(t),b=new Date();return a.toDateString()===b.toDateString()};
 /* ---------- board: draw together (draw/<key> {c, w, p:"x,y;x,y…" in 1000×625, t}) ---------- */
 const WB_W=1000,WB_H=625,WB_COLS=['#1d2a2a','#1f6feb','#e63946','#2a9d8f','#f4a100','#8e44ad'];
-let wbCol=ls.get('m-wb-col',WB_COLS[0]),wbSize=+ls.get('m-wb-size','6'),wbErase=false,wbCur=null,wbMine=[],wbT=null;
+let wbCol=ls.get('m-wb-col',WB_COLS[0]),wbSize=+ls.get('m-wb-size','6'),wbErase=false,wbText=false,wbTx=null,wbLast=[40,40],wbCur=null,wbMine=[],wbT=null;
 function wbHTML(){return `<div class="wbbar" id="wbbar">${WB_COLS.map(c=>`<button class="sw" data-wc="${c}" style="background:${c}" aria-label="Colour"></button>`).join('')}<span class="wsep"></span>
  <button class="tb" data-ws="3">Thin</button><button class="tb" data-ws="6">Medium</button><button class="tb" data-ws="14">Thick</button><span class="wsep"></span>
- <button class="tb" id="wber">Eraser</button><button class="tb" id="wbun">Undo</button>${PROFE?'<button class="tb" id="wbcl">Clear all</button>':''}</div><div class="wb" id="wb"><canvas id="wbc"></canvas></div>`}
-function wbTools(){const b=$('#wbbar');if(!b)return;b.querySelectorAll('[data-wc]').forEach(x=>x.classList.toggle('on',!wbErase&&x.dataset.wc===wbCol));b.querySelectorAll('[data-ws]').forEach(x=>x.classList.toggle('on',+x.dataset.ws===wbSize));$('#wber').classList.toggle('on',wbErase)}
-function wbStroke(g,k,o,sc){const pts=String(o.p||'').split(';').map(q=>q.split(',').map(Number)).filter(q=>q.length===2&&!isNaN(q[0]));if(!pts.length)return;
+ <button class="tb" id="wbtx">Aa Text</button><button class="tb" id="wber">Eraser</button><button class="tb" id="wbun">Undo</button>${PROFE?'<button class="tb" id="wbcl">Clear all</button>':''}</div><div class="wb" id="wb"><canvas id="wbc"></canvas></div>`}
+function wbTools(){const b=$('#wbbar');if(!b)return;b.querySelectorAll('[data-wc]').forEach(x=>x.classList.toggle('on',!wbErase&&x.dataset.wc===wbCol));b.querySelectorAll('[data-ws]').forEach(x=>x.classList.toggle('on',+x.dataset.ws===wbSize));$('#wber').classList.toggle('on',wbErase);$('#wbtx').classList.toggle('on',wbText);$('#wb').classList.toggle('txt',wbText)}
+const wbFont=z=>({3:28,6:40,14:60})[z]||40;
+function wbStroke(g,k,o,sc){if(o.T){if(!o.s)return;g.globalCompositeOperation='source-over';g.fillStyle=o.c;g.textBaseline='top';g.font=`500 ${o.z*sc}px Lexend, sans-serif`;g.fillText(o.s,o.x*sc,o.y*sc);return}const pts=String(o.p||'').split(';').map(q=>q.split(',').map(Number)).filter(q=>q.length===2&&!isNaN(q[0]));if(!pts.length)return;
  g.globalCompositeOperation=o.c==='E'?'destination-out':'source-over';g.strokeStyle=g.fillStyle=o.c==='E'?'#000':o.c;g.lineWidth=(o.w||6)*sc;g.lineCap=g.lineJoin='round';
  if(pts.length===1){g.beginPath();g.arc(pts[0][0]*sc,pts[0][1]*sc,(o.w||6)*sc/2,0,7);g.fill();return}
  g.beginPath();g.moveTo(pts[0][0]*sc,pts[0][1]*sc);for(let i=1;i<pts.length-1;i++){const mx=(pts[i][0]+pts[i+1][0])/2,my=(pts[i][1]+pts[i+1][1])/2;g.quadraticCurveTo(pts[i][0]*sc,pts[i][1]*sc,mx*sc,my*sc)}const l=pts[pts.length-1];g.lineTo(l[0]*sc,l[1]*sc);g.stroke()}
 function wbDraw(){const c=$('#wbc');if(!c)return;const r=c.getBoundingClientRect(),dpr=devicePixelRatio||1,W=Math.round(r.width*dpr),Hh=Math.round(r.height*dpr);if(!W)return;if(c.width!==W||c.height!==Hh){c.width=W;c.height=Hh}
  const g=c.getContext('2d'),sc=W/WB_W;g.clearRect(0,0,W,Hh);const D=S.draw||{};
- Object.entries(D).filter(([k])=>!wbCur||k!==wbCur.k).sort((a,b)=>(a[1].t||0)-(b[1].t||0)||(a[0]<b[0]?-1:1)).forEach(([k,o])=>wbStroke(g,k,o,sc));
+ Object.entries(D).filter(([k])=>(!wbCur||k!==wbCur.k)&&(!wbTx||k!==wbTx.k)).sort((a,b)=>(a[1].t||0)-(b[1].t||0)||(a[0]<b[0]?-1:1)).forEach(([k,o])=>wbStroke(g,k,o,sc));
  if(wbCur)wbStroke(g,wbCur.k,wbCur.o,sc);g.globalCompositeOperation='source-over'}
 const wbSend=(now)=>{if(!wbCur)return;const send=()=>{wbT=null;if(wbCur)write({['draw/'+wbCur.k]:wbCur.o})};if(now){clearTimeout(wbT);send()}else if(!wbT)wbT=setTimeout(send,80)};
 function wbInit(){wbTools();const c=$('#wbc');wbDraw();
  const pos=e=>{const r=c.getBoundingClientRect();return [Math.round((e.clientX-r.left)/r.width*WB_W),Math.round((e.clientY-r.top)/r.height*WB_H)]};
- c.onpointerdown=e=>{e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(err){}const [x,y]=pos(e),k=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ c.onpointerdown=e=>{e.preventDefault();wbLast=pos(e);if(wbText){const [x,y]=pos(e);wbTxtAt(x,y);return}try{c.setPointerCapture(e.pointerId)}catch(err){}const [x,y]=pos(e),k=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   wbCur={k,o:{c:wbErase?'E':wbCol,w:wbErase?Math.max(24,wbSize*4):wbSize,p:x+','+y,t:Date.now(),by:PROFE?'t':'s'},lx:x,ly:y};wbMine.push(k);wbDraw();wbSend()};
  c.onpointermove=e=>{if(!wbCur)return;const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const q of (ev.length?ev:[e])){const [x,y]=pos(q);if(Math.hypot(x-wbCur.lx,y-wbCur.ly)<2)continue;wbCur.o.p+=';'+x+','+y;wbCur.lx=x;wbCur.ly=y}wbDraw();wbSend()};
  c.onpointerup=c.onpointercancel=()=>{if(!wbCur)return;wbSend(true);const k=wbCur.k;setp('draw/'+k,wbCur.o);wbCur=null;wbDraw()};
  $('#wbbar').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.wc){wbCol=b.dataset.wc;wbErase=false;ls.set('m-wb-col',wbCol)}
-  else if(b.dataset.ws){wbSize=+b.dataset.ws;ls.set('m-wb-size',wbSize)}
-  else if(b.id==='wber')wbErase=!wbErase;
+  if(b.dataset.wc){wbCol=b.dataset.wc;wbErase=false;if(wbTx)wbTxStyle();ls.set('m-wb-col',wbCol)}
+  else if(b.dataset.ws){wbSize=+b.dataset.ws;if(wbTx)wbTxStyle();ls.set('m-wb-size',wbSize)}
+  else if(b.id==='wber'){wbErase=!wbErase;if(wbErase)wbText=false}
+  else if(b.id==='wbtx'){wbText=!wbText;if(wbText)wbErase=false}
   else if(b.id==='wbun'){const D=S.draw||{};while(wbMine.length&&!D[wbMine[wbMine.length-1]])wbMine.pop();const k=wbMine.pop()||(PROFE?Object.keys(D).sort((a,b)=>(D[a].t||0)-(D[b].t||0)).pop():null);if(k)write({['draw/'+k]:null})}
   else if(b.id==='wbcl'){if(confirm('Clear the whole board? (for both of you)'))write({draw:null})}
   wbTools()}}
-addEventListener('resize',()=>{if(cur&&cur.kind==='w')wbDraw()});
+function wbTxStyle(){const t=wbTx,c=$('#wbc');if(!t||!c)return;t.o.c=wbCol;t.o.z=wbFont(wbSize);const sc=c.getBoundingClientRect().width/WB_W,i=t.el;i.style.color=wbCol;i.style.fontSize=(t.o.z*sc)+'px';i.style.left=(t.o.x*sc)+'px';i.style.top=(t.o.y*sc)+'px';i.style.width=Math.max(3,i.value.length+2)+'ch';if(t.o.s)write({['draw/'+t.k]:t.o});i.focus()}
+function wbTxEnd(next){const t=wbTx;if(!t)return;wbTx=null;t.el.remove();t.o.s=t.el.value;if(t.o.s.trim()){write({['draw/'+t.k]:t.o});setp('draw/'+t.k,t.o);wbMine.push(t.k)}else if((S.draw||{})[t.k])write({['draw/'+t.k]:null});wbDraw();if(next)wbTxtAt(t.o.x,t.o.y+Math.round(t.o.z*1.25))}
+function wbTxtAt(x,y){if(wbTx)wbTxEnd();const wb=$('#wb');if(!wb)return;const k=Date.now().toString(36)+Math.random().toString(36).slice(2,6),el=document.createElement('input');el.className='wbin';el.autocomplete='off';el.spellcheck=false;wb.appendChild(el);
+ wbTx={k,el,o:{T:1,x,y:Math.min(y,WB_H-40),s:'',c:wbCol,z:wbFont(wbSize),t:Date.now(),by:PROFE?'t':'s'}};wbTxStyle();
+ el.oninput=()=>{wbTx.o.s=el.value;el.style.width=Math.max(3,el.value.length+2)+'ch';later('wbtx',()=>{if(wbTx&&wbTx.k===k)write({['draw/'+k]:wbTx.o.s?wbTx.o:null})})};
+ el.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();wbTxEnd(true)}else if(e.key==='Escape'){e.preventDefault();wbTxEnd()}};
+ el.onblur=()=>setTimeout(()=>{if(wbTx&&wbTx.k===k&&document.activeElement!==el)wbTxEnd()},120);
+ setTimeout(()=>el.focus(),0)}
+addEventListener('resize',()=>{if(cur&&cur.kind==='w'){wbDraw();wbTxStyle()}});
+/* on the board, just start typing: the text goes where you last clicked */
+addEventListener('keydown',e=>{if(!cur||cur.kind!=='w'||wbTx||e.ctrlKey||e.metaKey||e.altKey||e.key.length!==1||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+ e.preventDefault();wbTxtAt(wbLast[0],wbLast[1]);const t=wbTx;if(!t)return;t.el.value=e.key;t.el.oninput()});
 /* ---------- memory: what Martín got wrong ---------- */
 let memSig='',genSig=null,closedSig=null;
 const memKey=()=>JSON.stringify(S.mist||{});
